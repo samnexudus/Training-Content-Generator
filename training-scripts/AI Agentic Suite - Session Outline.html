@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Training Session Outline: Nexudus AI Agentic Suite</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.6;
+            color: #1a1a2e;
+            background-color: #f8f9fa;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+            padding: 3rem;
+        }
+
+        h1 {
+            font-size: 2rem;
+            color: #0f1b44;
+            margin-bottom: 0.5rem;
+            border-bottom: 3px solid #6c5ce7;
+            padding-bottom: 0.75rem;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            color: #0f1b44;
+            margin-top: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        h3 {
+            font-size: 1.2rem;
+            color: #2d3436;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: #636e72;
+            margin-bottom: 2rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            font-size: 0.95rem;
+        }
+
+        th {
+            background-color: #6c5ce7;
+            color: #fff;
+            text-align: left;
+            padding: 0.75rem 1rem;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid #dfe6e9;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        .section {
+            background: #f8f9fa;
+            border-left: 4px solid #6c5ce7;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+
+        .section-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #0f1b44;
+        }
+
+        .section-time {
+            background: #6c5ce7;
+            color: #fff;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .section-lead {
+            font-weight: 600;
+            color: #2d3436;
+            margin-bottom: 0.5rem;
+        }
+
+        .objective {
+            font-style: italic;
+            color: #636e72;
+            margin-bottom: 1rem;
+        }
+
+        .facilitator-notes {
+            background: #fff3e0;
+            border: 1px solid #ffe0b2;
+            border-radius: 6px;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+
+        .facilitator-notes strong {
+            color: #e67e22;
+        }
+
+        ul, ol {
+            margin-left: 1.5rem;
+            margin-top: 0.5rem;
+        }
+
+        li {
+            margin-bottom: 0.4rem;
+        }
+
+        .checklist {
+            list-style: none;
+            margin-left: 0;
+        }
+
+        .checklist li {
+            padding: 0.3rem 0;
+        }
+
+        .checklist li::before {
+            content: "☐ ";
+            color: #6c5ce7;
+            font-weight: bold;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #dfe6e9;
+            color: #2d3436;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin: 0.15rem;
+        }
+
+        .tag-adrian {
+            background: #6c5ce7;
+            color: #fff;
+        }
+
+        .tag-training {
+            background: #00b894;
+            color: #fff;
+        }
+
+        .prompt-box {
+            background: #e8f5e9;
+            border: 1px solid #a5d6a7;
+            border-radius: 6px;
+            padding: 1rem;
+            margin: 1rem 0;
+            font-style: italic;
+        }
+
+        .outcomes {
+            background: #e3f2fd;
+            border: 1px solid #90caf9;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .outcomes h3 {
+            color: #1565c0;
+            margin-top: 0;
+        }
+
+        hr {
+            border: none;
+            border-top: 2px solid #dfe6e9;
+            margin: 2rem 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Training Session Outline: Nexudus AI Agentic Suite</h1>
+        <p class="subtitle">Interactive deep dive for cross-functional teams</p>
+
+        <!-- Session Overview -->
+        <h2>Session Overview</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Detail</th>
+                    <th>Info</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Topic</strong></td>
+                    <td>Nexudus AI Agentic Suite — Deep Dive</td>
+                </tr>
+                <tr>
+                    <td><strong>Duration</strong></td>
+                    <td>90 minutes</td>
+                </tr>
+                <tr>
+                    <td><strong>Format</strong></td>
+                    <td>Two deliveries — fully remote (15th July, 3:30pm) &amp; fully in-person (16th July, 2:30pm)</td>
+                </tr>
+                <tr>
+                    <td><strong>Attendees</strong></td>
+                    <td>~25 per session, cross-functional (all teams)</td>
+                </tr>
+                <tr>
+                    <td><strong>Presenter</strong></td>
+                    <td>Adrian (CTO) — demo &amp; value proposition</td>
+                </tr>
+                <tr>
+                    <td><strong>Facilitators</strong></td>
+                    <td>Training team — icebreaker, breakouts, reviews, group discussions</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <hr>
+
+        <!-- Session Flow -->
+        <h2>Session Flow (90 Minutes)</h2>
+
+        <!-- Section 1 -->
+        <div class="section">
+            <div class="section-header">
+                <span class="section-title">1. Welcome &amp; Icebreaker</span>
+                <span class="section-time">0:00 – 0:05 (5 min)</span>
+            </div>
+            <p class="section-lead"><span class="tag tag-training">Training Team</span></p>
+            <p class="objective"><strong>Objective:</strong> Set the tone, get people engaged, and establish what they'll walk away with.</p>
+
+            <div class="facilitator-notes">
+                <strong>Facilitator notes:</strong>
+                <ul>
+                    <li>Welcome attendees and introduce the session format.</li>
+                    <li>Set expectations: this is a hands-on, interactive session — not a lecture.</li>
+                </ul>
+            </div>
+
+            <h3>Icebreaker activity (5 min)</h3>
+            <p>Ask each attendee (or table group for in-person) to share:</p>
+            <ul>
+                <li><strong>One question or use case</strong> they've had about AI in their workspace operations.</li>
+                <li>Or: <em>"If you could automate one repetitive task in your day, what would it be?"</em></li>
+            </ul>
+            <ul>
+                <li><strong>Remote:</strong> Use the chat or quick verbal round-robin.</li>
+                <li><strong>In-person:</strong> Table-based share, then 1–2 volunteers share with the room.</li>
+            </ul>
+
+            <p><strong>Transition:</strong> <em>"Now let's see how the AI Agentic Suite can start answering some of those questions."</em></p>
+        </div>
+
+        <!-- Section 2 -->
+        <div class="section">
+            <div class="section-header">
+                <span class="section-title">2. Demo of Features</span>
+                <span class="section-time">0:05 – 0:25 (20 min)</span>
+            </div>
+            <p class="section-lead"><span class="tag tag-adrian">Adrian</span></p>
+            <p class="objective"><strong>Objective:</strong> Showcase the AI Agentic Suite capabilities so attendees understand what's possible.</p>
+
+            <h3>Demo topics:</h3>
+            <ol>
+                <li><strong>Conversational Agents</strong> — setting up and configuring AI agents that respond to member/operator queries.</li>
+                <li><strong>Proactive Agents</strong> — agents that initiate actions or outreach without being prompted.</li>
+                <li><strong>Channels</strong> — configuring where agents operate (web, email, messaging, etc.).</li>
+                <li><strong>External Site Embedding</strong> — embedding agents on customer-facing websites and portals.</li>
+            </ol>
+
+            <div class="facilitator-notes">
+                <strong>Facilitator notes:</strong>
+                <ul>
+                    <li>Ensure demo environment is pre-loaded with example agents and channels.</li>
+                    <li>Have a backup recording or screenshots in case of connectivity issues.</li>
+                    <li>Encourage note-taking — the breakout will build on what they just saw.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Section 3 -->
+        <div class="section">
+            <div class="section-header">
+                <span class="section-title">3. Breakout: Hands-On Setup</span>
+                <span class="section-time">0:25 – 0:50 (25 min)</span>
+            </div>
+            <p class="section-lead"><span class="tag tag-training">Training Team Facilitates</span></p>
+            <p class="objective"><strong>Objective:</strong> Every attendee gets hands-on experience setting up the full AI Agentic Suite in their own account.</p>
+
+            <h3>Setup:</h3>
+            <ul>
+                <li>Split attendees into teams of 3–4.</li>
+                <li>Each team works in a shared Nexudus account (or their own sandbox).</li>
+                <li>Teams are tasked with setting up <strong>all</strong> channels, capabilities, and agents demonstrated in the demo.</li>
+            </ul>
+
+            <h3>Task checklist for teams:</h3>
+            <ul class="checklist">
+                <li>Create and configure a <strong>conversational agent</strong></li>
+                <li>Set up a <strong>proactive agent</strong> with a defined trigger</li>
+                <li>Configure at least <strong>two channels</strong> for agent communication</li>
+                <li><strong>Embed an agent</strong> on an external site or portal page</li>
+                <li>Test the full flow end-to-end</li>
+            </ul>
+
+            <div class="facilitator-notes">
+                <strong>Facilitator notes:</strong>
+                <ul>
+                    <li>Circulate between teams (in-person) or monitor breakout rooms (remote).</li>
+                    <li>Keep an eye on the clock — give a 5-minute and 2-minute warning.</li>
+                    <li>If a team finishes early, challenge them to think of a creative use case beyond the demo.</li>
+                    <li>Have a "setup guide" one-pager ready to share if teams get stuck.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Section 4 -->
+        <div class="section">
+            <div class="section-header">
+                <span class="section-title">4. Review, Questions &amp; Feedback</span>
+                <span class="section-time">0:50 – 1:00 (10 min)</span>
+            </div>
+            <p class="section-lead"><span class="tag tag-training">Training Team</span> <span class="tag tag-adrian">Adrian</span></p>
+            <p class="objective"><strong>Objective:</strong> Surface any issues, answer technical questions, and validate the hands-on experience.</p>
+
+            <div class="facilitator-notes">
+                <strong>Facilitator notes:</strong>
+                <ul>
+                    <li>Ask each team (or a selection) to briefly share:
+                        <ul>
+                            <li>What they set up.</li>
+                            <li>Any challenges they encountered.</li>
+                            <li>One thing that surprised them.</li>
+                        </ul>
+                    </li>
+                    <li>Adrian fields technical questions and provides deeper context where needed.</li>
+                    <li>Capture any recurring questions or friction points — valuable for training material and product feedback.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Section 5 -->
+        <div class="section">
+            <div class="section-header">
+                <span class="section-title">5. Value Proposition Discussion</span>
+                <span class="section-time">1:00 – 1:10 (10 min)</span>
+            </div>
+            <p class="section-lead"><span class="tag tag-adrian">Adrian Leads</span></p>
+            <p class="objective"><strong>Objective:</strong> Frame the "why" — why should customers adopt the AI Agentic Suite?</p>
+
+            <h3>Adrian's role:</h3>
+            <ul>
+                <li>Share his perspective on the strategic value of the Agentic Suite.</li>
+                <li>Highlight key differentiators and competitive advantages.</li>
+                <li>Share any customer feedback, early adopter insights, or roadmap context.</li>
+            </ul>
+
+            <div class="facilitator-notes">
+                <strong>Facilitator notes:</strong>
+                <ul>
+                    <li>Encourage attendees to note down angles they find compelling.</li>
+                    <li>This section feeds directly into the next breakout.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Section 6 -->
+        <div class="section">
+            <div class="section-header">
+                <span class="section-title">6. Breakout: Why Should Customers Adopt?</span>
+                <span class="section-time">1:10 – 1:20 (10 min)</span>
+            </div>
+            <p class="section-lead"><span class="tag tag-training">Training Team Facilitates</span></p>
+            <p class="objective"><strong>Objective:</strong> Get attendees thinking from the customer perspective — what's the compelling reason to adopt?</p>
+
+            <h3>Setup:</h3>
+            <ul>
+                <li>Same small teams of 3–4 (or reshuffle if preferred).</li>
+                <li>Each team discusses and writes down:
+                    <ul>
+                        <li><strong>Top 3 reasons</strong> a customer should adopt the AI Agentic Suite.</li>
+                        <li><strong>The biggest objection</strong> a customer might have, and how to address it.</li>
+                    </ul>
+                </li>
+            </ul>
+
+            <div class="prompt-box">
+                <strong>Prompt for teams:</strong> "You're talking to a space operator who's curious but not convinced. What's your pitch? And what's the hardest question they'll ask you?"
+            </div>
+
+            <div class="facilitator-notes">
+                <strong>Facilitator notes:</strong>
+                <ul>
+                    <li>Keep this tight — 10 minutes is short but focused.</li>
+                    <li>Remind teams to think about different customer personas (small operators vs. enterprise).</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Section 7 -->
+        <div class="section">
+            <div class="section-header">
+                <span class="section-title">7. Group Discussion: Value Proposition</span>
+                <span class="section-time">1:20 – 1:30 (10 min)</span>
+            </div>
+            <p class="section-lead"><span class="tag tag-training">Training Team Facilitates</span></p>
+            <p class="objective"><strong>Objective:</strong> Synthesize team insights into shared takeaways.</p>
+
+            <div class="facilitator-notes">
+                <strong>Facilitator notes:</strong>
+                <ul>
+                    <li>Ask 2–3 teams to share their top reason and biggest objection.</li>
+                    <li>Look for common themes — are there patterns across teams?</li>
+                    <li>Adrian can add final thoughts or context.</li>
+                    <li>Close with a clear summary of the session and next steps.</li>
+                </ul>
+            </div>
+
+            <h3>Wrap-up:</h3>
+            <ul>
+                <li>Thank attendees for their participation.</li>
+                <li>Share any follow-up resources (session recording, setup guide, product docs).</li>
+                <li>Invite feedback via a quick poll or chat.</li>
+            </ul>
+        </div>
+
+        <hr>
+
+        <!-- Facilitator Checklist -->
+        <h2>Facilitator Checklist</h2>
+
+        <h3>Before the session</h3>
+        <ul class="checklist">
+            <li>Confirm Adrian's availability for both sessions (15th July 3:30pm, 16th July 2:30pm)</li>
+            <li>Prepare demo environment with pre-configured AI agents and channels</li>
+            <li>Set up sandbox accounts for breakout teams (or confirm attendees have access)</li>
+            <li>Create breakout rooms (remote session) or table assignments (in-person)</li>
+            <li>Prepare "setup guide" one-pager for the hands-on breakout</li>
+            <li>Test screen sharing, demo account access, and any polling tools</li>
+        </ul>
+
+        <h3>During the session</h3>
+        <ul class="checklist">
+            <li>Keep an eye on timing — signal section transitions clearly</li>
+            <li>Give 5-minute and 2-minute warnings before breakout ends</li>
+            <li>Capture questions and friction points for follow-up</li>
+            <li>Monitor energy levels — adjust pacing if needed</li>
+        </ul>
+
+        <h3>After the session</h3>
+        <ul class="checklist">
+            <li>Compile questions and feedback from both sessions</li>
+            <li>Share session recording and resources with attendees</li>
+            <li>Document any product insights or training gaps identified</li>
+        </ul>
+
+        <hr>
+
+        <!-- Remote vs In-Person -->
+        <h2>Remote vs. In-Person Adaptations</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Element</th>
+                    <th>Remote</th>
+                    <th>In-Person</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Icebreaker</strong></td>
+                    <td>Chat or quick verbal round-robin</td>
+                    <td>Table-based share, volunteers share with room</td>
+                </tr>
+                <tr>
+                    <td><strong>Breakout teams</strong></td>
+                    <td>Virtual breakout rooms (3–4 per room)</td>
+                    <td>Table groups (3–4 per table)</td>
+                </tr>
+                <tr>
+                    <td><strong>Hands-on setup</strong></td>
+                    <td>Teams share screen in breakout rooms</td>
+                    <td>Facilitators circulate between tables</td>
+                </tr>
+                <tr>
+                    <td><strong>Q&A</strong></td>
+                    <td>Chat + verbal, pin questions for Adrian</td>
+                    <td>Open floor, facilitators collect from tables</td>
+                </tr>
+                <tr>
+                    <td><strong>Value prop breakout</strong></td>
+                    <td>Same virtual breakout rooms</td>
+                    <td>Same table groups or reshuffle</td>
+                </tr>
+                <tr>
+                    <td><strong>Group discussion</strong></td>
+                    <td>Chat summary + verbal shares</td>
+                    <td>Verbal shares from tables</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <hr>
+
+        <!-- Session Outcomes -->
+        <div class="outcomes">
+            <h3>Session Outcomes</h3>
+            <p>By the end of this session, attendees will be able to:</p>
+            <ol>
+                <li><strong>Demonstrate</strong> how to set up conversational and proactive AI agents in Nexudus.</li>
+                <li><strong>Configure</strong> multiple channels and embed agents on external sites.</li>
+                <li><strong>Articulate</strong> the value proposition of the AI Agentic Suite to customers.</li>
+                <li><strong>Anticipate</strong> common customer objections and respond confidently.</li>
+            </ol>
+        </div>
+    </div>
+</body>
+</html>

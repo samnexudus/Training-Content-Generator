@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marketing Tools — Session Visual Aid</title>
+<style>
+  @font-face { font-family: "Parkinsans"; src: url("assets/workflows-deck/fonts/Parkinsans-Regular.ttf") format("truetype"); font-weight: 400; }
+  @font-face { font-family: "Parkinsans"; src: url("assets/workflows-deck/fonts/Parkinsans-Medium.ttf") format("truetype"); font-weight: 500; }
+  @font-face { font-family: "Parkinsans"; src: url("assets/workflows-deck/fonts/Parkinsans-SemiBold.ttf") format("truetype"); font-weight: 600; }
+  @font-face { font-family: "Poppins"; src: url("assets/workflows-deck/fonts/Poppins-Regular.ttf") format("truetype"); font-weight: 400; }
+  @font-face { font-family: "Poppins"; src: url("assets/workflows-deck/fonts/Poppins-Medium.ttf") format("truetype"); font-weight: 500; }
+  @font-face { font-family: "Poppins"; src: url("assets/workflows-deck/fonts/Poppins-SemiBold.ttf") format("truetype"); font-weight: 600; }
+
+  :root {
+    --orange: #FE4D00;
+    --orange-pale: #FFF2EC;
+    --orange-light: #FFDACC;
+    --blue: #5757F4;
+    --blue-pale: #F1F4FF;
+    --green: #28B95F;
+    --green-dark: #1C8A46;
+    --green-pale: #E0FFF0;
+    --pink: #FF4F95;
+    --pink-dark: #D42A6F;
+    --pink-pale: #FFF0F5;
+    --navy: #212C6A;
+    --white: #FDFDFD;
+    --bg: #F8F8F8;
+    --border: #D6D4CE;
+    --text-grey: #535060;
+    --medium-grey: #98989F;
+    --black: #151515;
+    --font-head: "Parkinsans", sans-serif;
+    --font-body: "Poppins", sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--bg);
+    color: var(--black);
+    font-size: 18px;
+    line-height: 1.6;
+  }
+
+  /* ---------- Hero header ---------- */
+  .hero {
+    background: var(--navy);
+    color: var(--white);
+    padding: 40px 56px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    right: -120px; top: -120px;
+    width: 420px; height: 420px;
+    border-radius: 48%;
+    background: var(--orange);
+    opacity: 0.14;
+  }
+  .hero-inner { max-width: 1280px; margin: 0 auto; position: relative; z-index: 1; }
+  .logo {
+    height: 42px;
+    filter: brightness(0) invert(1);
+    display: block;
+    margin-bottom: 28px;
+  }
+  .hero-label {
+    font-family: var(--font-head);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 12px;
+  }
+  .hero h1 {
+    font-family: var(--font-head);
+    font-size: 58px;
+    font-weight: 600;
+    line-height: 1.29;
+    max-width: 820px;
+  }
+  .hero h1 em { font-style: normal; color: var(--orange); }
+  .hero-sub {
+    margin-top: 16px;
+    font-size: 18px;
+    color: rgba(255,255,255,0.75);
+    max-width: 640px;
+  }
+
+  /* ---------- Tabs ---------- */
+  .tabs {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 24px 32px 0;
+    display: flex;
+    gap: 2px;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 1;
+  }
+  .tab {
+    font-family: var(--font-head);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    border: none;
+    cursor: pointer;
+    background: transparent;
+    color: var(--white);
+    padding: 16px 10px 20px;
+    border-radius: 20px 20px 0 0;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    transition: background 0.15s ease;
+  }
+  .tab:hover { background: rgba(255,255,255,0.08); }
+  .tab .num {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.18);
+    color: var(--white);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+  .tab.active { background: var(--bg); color: var(--navy); }
+  .tab.active .num { background: var(--orange); color: var(--white); }
+
+  /* ---------- Panels ---------- */
+  main { max-width: 1280px; margin: 0 auto; padding: 0 56px 80px; }
+  .panel { display: none; animation: fade 0.25s ease; }
+  .panel.active { display: block; }
+  @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  .panel-head { padding: 40px 0 24px; }
+  .panel-head .kicker, .kicker {
+    font-family: var(--font-head);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 8px;
+  }
+  .panel-head h2 {
+    font-family: var(--font-head);
+    font-size: 48px;
+    font-weight: 600;
+    line-height: 1.29;
+    color: var(--navy);
+  }
+  .panel-head p { margin-top: 12px; color: var(--text-grey); max-width: 760px; font-size: 17px; }
+
+  h3 .foundation-num { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: var(--navy); color: #fff; font-size: 15px; margin-right: 10px; vertical-align: middle; }
+  h3 {
+    font-family: var(--font-head);
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--navy);
+    margin: 44px 0 14px;
+  }
+  .panel-head + h3, h3.first { margin-top: 8px; }
+  p { color: var(--text-grey); margin-bottom: 12px; }
+  strong { color: var(--black); font-weight: 600; }
+  a { color: var(--blue); }
+
+  /* ---------- Cards ---------- */
+  .grid { display: grid; gap: 20px; }
+  .grid-2 { grid-template-columns: repeat(2, 1fr); }
+  .grid-3 { grid-template-columns: repeat(3, 1fr); }
+  .grid-4 { grid-template-columns: repeat(4, 1fr); }
+  .grid-5 { grid-template-columns: repeat(5, 1fr); }
+  .grid-split { grid-template-columns: 1.1fr 1fr; align-items: start; }
+  @media (max-width: 1100px) { .grid-5 { grid-template-columns: repeat(3, 1fr); } .grid-4 { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 900px) { .grid-2, .grid-3, .grid-4, .grid-5, .grid-split { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 26px;
+  }
+  .card .icon { width: 44px; height: 44px; margin-bottom: 14px; }
+  .card h4 {
+    font-family: var(--font-head);
+    font-size: 21px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+  .card p, .card li { font-size: 16px; color: var(--text-grey); line-height: 1.55; }
+  .card p:last-child { margin-bottom: 0; }
+  .card ul { padding-left: 18px; }
+  .card li { margin-bottom: 6px; }
+  .card li strong { font-size: 16px; }
+
+  .card.orange { background: var(--orange-pale); border-color: #ffc9ae; }
+  .card.blue { background: var(--blue-pale); border-color: #c5ccff; }
+  .card.green { background: var(--green-pale); border-color: #9ae9b8; }
+  .card.pink { background: var(--pink-pale); border-color: #ffccdf; }
+  .card.navy { background: var(--navy); border: none; }
+  .card.navy h4, .card.navy p, .card.navy li { color: var(--white); }
+  .card.navy strong { color: var(--white); }
+
+  /* ---------- Group tags (A–D) ---------- */
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-head);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border-radius: 999px;
+    padding: 4px 12px;
+    margin-bottom: 12px;
+  }
+  .tag.a { background: var(--green-pale); color: var(--green-dark); border: 1px solid #9ae9b8; }
+  .tag.b { background: var(--blue-pale); color: var(--blue); border: 1px solid #c5ccff; }
+  .tag.c { background: var(--pink-pale); color: var(--pink-dark); border: 1px solid #ffccdf; }
+  .tag.d { background: var(--orange-pale); color: #B33600; border: 1px solid #ffc9ae; }
+  .letter {
+    width: 54px; height: 54px;
+    border-radius: 16px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-family: var(--font-head); font-weight: 600; font-size: 26px;
+    color: var(--white);
+    margin-bottom: 14px;
+  }
+  .letter.a { background: var(--green); }
+  .letter.b { background: var(--blue); }
+  .letter.c { background: var(--pink); }
+  .letter.d { background: var(--orange); }
+
+  /* ---------- Tables ---------- */
+  .table-wrap { overflow-x: auto; margin-bottom: 20px; border-radius: 20px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--white);
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    font-size: 16px;
+  }
+  th {
+    font-family: var(--font-head);
+    font-weight: 600;
+    text-align: left;
+    background: var(--navy);
+    color: var(--white);
+    padding: 14px 18px;
+    font-size: 16px;
+  }
+  td { padding: 14px 18px; color: var(--text-grey); border-top: 1px solid #ececec; vertical-align: top; }
+  td strong { color: var(--black); }
+  tr td:first-child { white-space: nowrap; }
+
+  /* ---------- Numbered steps ---------- */
+  .steps { list-style: none; counter-reset: step; margin: 8px 0 4px; }
+  .steps li {
+    counter-increment: step;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    margin-bottom: 14px;
+  }
+  .steps li::before {
+    content: counter(step);
+    flex-shrink: 0;
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    background: var(--orange);
+    color: var(--white);
+    font-family: var(--font-head);
+    font-weight: 600;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .steps li span { padding-top: 5px; color: var(--text-grey); font-size: 17px; }
+  .steps li span strong { color: var(--black); }
+  .steps.navy li::before { background: var(--navy); }
+
+  /* ---------- Flow strip ---------- */
+  .flow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 16px 0 24px;
+  }
+  .flow .chip {
+    font-family: var(--font-head);
+    font-weight: 600;
+    font-size: 17px;
+    color: var(--white);
+    background: var(--navy);
+    border-radius: 14px;
+    padding: 10px 18px;
+  }
+  .flow .chip.hot { background: var(--orange); }
+  .flow .chip.muted { background: var(--white); color: var(--navy); border: 1px solid var(--border); }
+  .flow .arrow { color: var(--medium-grey); font-size: 18px; }
+
+  /* ---------- Section label with rule ---------- */
+  .group-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 40px 0 16px;
+  }
+  .group-label img { width: 36px; height: 36px; }
+  .group-label .letter { width: 40px; height: 40px; font-size: 19px; border-radius: 12px; margin: 0; }
+  .group-label span.title {
+    font-family: var(--font-head);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--navy);
+  }
+  .group-label .rule { flex: 1; height: 1px; background: var(--border); }
+
+  /* ---------- Journey ---------- */
+  .journey { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; position: relative; }
+  @media (max-width: 1000px) { .journey { grid-template-columns: 1fr; } }
+  .stage {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 22px 20px;
+    position: relative;
+  }
+  .stage .step-no {
+    font-family: var(--font-head);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--orange);
+  }
+  .stage h4 {
+    font-family: var(--font-head);
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--navy);
+    margin: 4px 0 14px;
+    line-height: 1.3;
+  }
+  .tool-pill {
+    display: block;
+    font-family: var(--font-head);
+    font-weight: 600;
+    font-size: 15px;
+    border-radius: 12px;
+    padding: 8px 12px;
+    margin-bottom: 8px;
+  }
+  .tool-pill small { display: block; font-family: var(--font-body); font-weight: 400; font-size: 13px; line-height: 1.4; margin-top: 2px; }
+  .tool-pill.a { background: var(--green-pale); color: var(--green-dark); }
+  .tool-pill.b { background: var(--blue-pale); color: var(--blue); }
+  .tool-pill.c { background: var(--pink-pale); color: var(--pink-dark); }
+  .tool-pill.d { background: var(--orange-pale); color: #B33600; }
+  .tool-pill small { color: var(--text-grey); }
+  .anytime {
+    margin-top: 14px;
+    background: var(--navy);
+    color: var(--white);
+    border-radius: 20px;
+    padding: 16px 22px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .anytime b { font-family: var(--font-head); font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--orange); }
+  .anytime span { font-size: 16px; color: rgba(255,255,255,0.85); }
+  .anytime strong { color: var(--white); }
+  .legend { display: flex; gap: 10px; flex-wrap: wrap; margin: 4px 0 18px; }
+
+  /* ---------- Big stats ---------- */
+  .stat {
+    font-family: var(--font-head);
+    font-size: 56px;
+    font-weight: 600;
+    line-height: 1.1;
+    color: var(--orange);
+    margin-bottom: 6px;
+  }
+  .card.navy .stat { color: var(--orange); }
+
+  /* ---------- Comparison group dots ---------- */
+  .dots {
+    display: grid;
+    grid-template-columns: repeat(20, 1fr);
+    gap: 6px;
+    margin: 6px 0 16px;
+    max-width: 560px;
+  }
+  .dots i {
+    aspect-ratio: 1;
+    border-radius: 6px;
+    background: var(--orange);
+  }
+  .dots i.held { background: transparent; border: 2px solid var(--navy); }
+  .dot-key { display: flex; gap: 24px; flex-wrap: wrap; font-size: 15px; color: var(--text-grey); }
+  .dot-key span { display: inline-flex; align-items: center; gap: 8px; }
+  .dot-key i { width: 16px; height: 16px; border-radius: 4px; background: var(--orange); display: inline-block; }
+  .dot-key i.held { background: transparent; border: 2px solid var(--navy); }
+
+  /* ---------- Screenshots ---------- */
+  figure.shot {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 12px;
+    margin: 0;
+  }
+  figure.shot .frame {
+    border-radius: 12px;
+    overflow: hidden;
+    background: #eee;
+    cursor: zoom-in;
+    position: relative;
+  }
+  figure.shot img { display: block; width: 100%; height: auto; }
+  figure.shot.tall .frame { max-height: 420px; }
+  /* Emails share a header illustration: start the crop at the message itself */
+  figure.shot.email .frame img { margin-top: -66%; }
+  figure.shot.tall .frame::after {
+    content: "Click to see it all";
+    position: absolute; left: 0; right: 0; bottom: 0;
+    padding: 40px 0 12px;
+    text-align: center;
+    font-family: var(--font-head); font-size: 13px; font-weight: 600; letter-spacing: 0.08em;
+    color: var(--navy);
+    background: linear-gradient(to bottom, rgba(253,253,253,0), rgba(253,253,253,0.97) 70%);
+  }
+  figure.shot figcaption { font-size: 14px; color: var(--text-grey); padding: 10px 6px 2px; line-height: 1.45; }
+  .shot-row { margin-top: 20px; }
+
+  /* ---------- Rule sentence (audiences) ---------- */
+  .rule-sentence {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px 18px;
+    font-size: 17px;
+    color: var(--text-grey);
+    margin-bottom: 10px;
+  }
+  .rule-sentence .kw { font-family: var(--font-head); font-weight: 600; color: var(--green-dark); }
+  .rule-sentence .kw.out { color: var(--pink-dark); }
+  .rule-sentence .val {
+    background: var(--blue-pale);
+    color: var(--blue);
+    font-weight: 600;
+    border-radius: 8px;
+    padding: 1px 8px;
+  }
+
+  /* ---------- Callouts ---------- */
+  .callout {
+    background: var(--white);
+    border-left: 4px solid var(--orange);
+    border-radius: 0 16px 16px 0;
+    padding: 16px 22px;
+    margin: 20px 0;
+    font-size: 16px;
+    color: var(--text-grey);
+  }
+  .callout b {
+    font-family: var(--font-head);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--orange);
+    display: block;
+    margin-bottom: 4px;
+  }
+  .keypoint {
+    background: var(--orange-pale);
+    border: 2px solid var(--orange);
+    border-radius: 16px;
+    padding: 20px 24px;
+    margin: 24px 0;
+    font-size: 17px;
+    color: var(--black);
+  }
+  .keypoint b {
+    font-family: var(--font-head);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--orange);
+    display: block;
+    margin-bottom: 6px;
+  }
+  .keypoint-grid { grid-template-columns: 1.05fr 1fr; align-items: center; gap: 28px; }
+  @media (max-width: 900px) { .keypoint-grid { grid-template-columns: 1fr; } }
+  .tool-name {
+    font-family: var(--font-head);
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--navy);
+    margin: 0 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .tool-name .tag { vertical-align: middle; }
+  .trigger {
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 600;
+    background: var(--navy);
+    color: #fff;
+    border-radius: 999px;
+    padding: 4px 12px;
+    white-space: nowrap;
+  }
+  .watch { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border); font-size: 15px; color: var(--text-grey); }
+  .watch b { font-family: var(--font-head); font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--orange); margin-right: 6px; }
+
+  blockquote.say {
+    font-family: var(--font-head);
+    font-size: 22px;
+    line-height: 1.45;
+    color: var(--navy);
+    border-left: 4px solid var(--orange);
+    padding: 6px 0 6px 22px;
+    margin: 16px 0;
+  }
+
+  /* ---------- Question + reveal ---------- */
+  .question {
+    background: var(--navy);
+    border-radius: 24px;
+    padding: 28px 30px;
+    color: var(--white);
+    margin: 8px 0 20px;
+  }
+  .question .kicker { color: var(--orange); }
+  .question p.q {
+    font-family: var(--font-head);
+    font-size: 28px;
+    font-weight: 500;
+    line-height: 1.35;
+    color: var(--white);
+    margin: 0;
+  }
+  details.reveal { margin-top: 18px; }
+  details.reveal summary {
+    list-style: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-head);
+    font-size: 15px;
+    font-weight: 600;
+    background: var(--orange);
+    color: var(--white);
+    border-radius: 999px;
+    padding: 9px 18px;
+  }
+  details.reveal summary::-webkit-details-marker { display: none; }
+  details.reveal summary::before { content: "＋"; }
+  details.reveal[open] summary::before { content: "−"; }
+  details.reveal[open] summary { background: rgba(255,255,255,0.14); }
+  details.reveal .answer { margin-top: 18px; animation: fade 0.25s ease; }
+  details.reveal .answer p { color: rgba(255,255,255,0.88); font-size: 17px; }
+  details.reveal .answer strong { color: var(--white); }
+  details.reveal.light summary { background: var(--navy); }
+  details.reveal.light[open] summary { background: var(--border); color: var(--navy); }
+
+  /* ---------- Takeaways ---------- */
+  .takeaways { list-style: none; counter-reset: take; }
+  .takeaways li {
+    counter-increment: take;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    margin-bottom: 16px;
+  }
+  .takeaways li::before {
+    content: counter(take);
+    flex-shrink: 0;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: var(--white);
+    font-family: var(--font-head);
+    font-weight: 600;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .takeaways li:nth-child(even)::before { background: var(--orange); }
+  .takeaways li span { padding-top: 5px; font-size: 17px; color: var(--text-grey); }
+  .takeaways li span strong { color: var(--black); font-size: 17px; }
+  .covers { list-style: none; }
+  .covers li {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    margin-bottom: 16px;
+    font-size: 17px;
+    color: var(--text-grey);
+  }
+  .covers li::before {
+    content: "";
+    flex-shrink: 0;
+    width: 12px; height: 12px;
+    margin-top: 7px;
+    border-radius: 50%;
+    background: var(--orange);
+  }
+  .covers li strong { color: var(--black); }
+
+  /* ---------- Demo scenario cards ---------- */
+  .scenario { display: grid; grid-template-columns: 90px 1fr; gap: 20px; align-items: start; margin-bottom: 18px; }
+  .scenario .badge {
+    background: var(--navy);
+    color: var(--white);
+    border-radius: 20px;
+    text-align: center;
+    padding: 14px 0;
+    font-family: var(--font-head);
+  }
+  .scenario .badge .n { font-size: 34px; font-weight: 600; line-height: 1; }
+  .scenario .badge .m { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.7); margin-top: 6px; }
+  .scenario .card { padding: 22px 26px; }
+  .look-for { margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .look-for span {
+    font-size: 14px;
+    background: var(--orange-pale);
+    color: #8A2A00;
+    border-radius: 999px;
+    padding: 4px 12px;
+  }
+  .look-for span::before { content: "👀 "; }
+  @media (max-width: 700px) { .scenario { grid-template-columns: 1fr; } .scenario .badge { display: flex; gap: 10px; justify-content: center; align-items: baseline; } }
+
+  /* ---------- Lightbox ---------- */
+  .lightbox {
+    position: fixed; inset: 0;
+    background: rgba(21, 21, 21, 0.86);
+    display: none;
+    align-items: flex-start;
+    justify-content: center;
+    overflow: auto;
+    padding: 40px 20px;
+    z-index: 50;
+    cursor: zoom-out;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: min(1200px, 100%); height: auto; border-radius: 12px; box-shadow: 0 20px 60px rgba(0,0,0,0.4); }
+  .lightbox .close {
+    position: fixed; top: 16px; right: 20px;
+    background: var(--white); color: var(--navy);
+    border: none; border-radius: 999px;
+    font-family: var(--font-head); font-weight: 600; font-size: 15px;
+    padding: 8px 16px; cursor: pointer;
+  }
+
+  .footer-watermark {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 56px 40px;
+    text-align: right;
+    font-family: var(--font-head);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--medium-grey);
+  }
+
+  @media (max-width: 700px) {
+    .hero { padding: 28px 16px 0; }
+    .hero h1 { font-size: 36px; }
+    .tabs { padding: 16px 16px 0; }
+    .tab { padding: 12px 14px 16px; font-size: 14px; }
+    main { padding: 0 16px 60px; }
+    .panel-head h2 { font-size: 34px; }
+    .footer-watermark { padding: 0 16px 30px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <img class="logo" src="assets/workflows-deck/Logo.png" alt="Nexudus">
+    <div class="hero-label">Nexudus Flow &amp; Members Portal · Training Session</div>
+    <h1>Marketing tools — <em>sell more online</em>, and know what it earned</h1>
+    <p class="hero-sub">Why we built it → The tools → How it's measured → See it live</p>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-panel="intro"><span class="num">1</span>Intro</button>
+    <button class="tab" data-panel="why"><span class="num">2</span>The journey</button>
+    <button class="tab" data-panel="foundations"><span class="num">3</span>Foundations</button>
+    <button class="tab" data-panel="agents"><span class="num">4</span>The tools</button>
+    <button class="tab" data-panel="marketing"><span class="num">5</span>Campaigns</button>
+    <button class="tab" data-panel="reports"><span class="num">6</span>The reports</button>
+    <button class="tab" data-panel="demo"><span class="num">7</span>See it live</button>
+    <button class="tab" data-panel="wrap"><span class="num">8</span>Wrap-up</button>
+  </nav>
+</header>
+
+<main>
+
+  <!-- ============ 1 · INTRO ============ -->
+  <section class="panel active" id="panel-intro">
+    <div class="panel-head">
+      <div class="kicker">Intro</div>
+      <h2>What this session covers</h2>
+      <p>The new <strong>marketing tools in Nexudus Flow and the Members Portal</strong> — the answer to a question operators ask us all the time: <strong>"How do I sell more online?"</strong></p>
+    </div>
+
+    <ul class="covers first">
+      <li><span><strong>Why we built it</strong>, and the foundations every tool shares</span></li>
+      <li><span><strong>The tools themselves</strong>, grouped by how much they do on their own</span></li>
+      <li><span><strong>How it's measured</strong>: Revenue impact and the marketing reports</span></li>
+      <li><span><strong>A live walk-through</strong>, starting with an operator's own numbers, then recovery, offers, and a campaign</span></li>
+    </ul>
+
+    <h3>Today's session</h3>
+    <div class="grid grid-3">
+      <div class="card"><img class="icon" src="assets/workflows-deck/icons/wand.png" alt=""><h4>Why we built it · 15 min</h4><p>The four places online sales leak, the customer's journey, and the foundations every tool shares.</p></div>
+      <div class="card blue"><img class="icon" src="assets/workflows-deck/icons/history.png" alt=""><h4>The tools · 15 min</h4><p>The seven agents and the operator-run campaigns, grouped by how much they do on their own.</p></div>
+      <div class="card green"><img class="icon" src="assets/workflows-deck/icons/chat.png" alt=""><h4>How it's measured · 10 min</h4><p>Revenue impact, the comparison group, and the marketing reports.</p></div>
+      <div class="card orange"><img class="icon" src="assets/workflows-deck/icons/editor.png" alt=""><h4>See it live · 20 min</h4><p>Start with an operator's own numbers, then recovery, offers, the review inbox, and a campaign.</p></div>
+    </div>
+  </section>
+
+  <!-- ============ 2 · WHY & JOURNEY ============ -->
+  <section class="panel" id="panel-why">
+    <div class="panel-head">
+      <div class="kicker">The journey</div>
+      <h2>Why we built it</h2>
+      <p>Operators sell bookings, passes, event tickets, products and plans through the Members Portal.</p>
+    </div>
+
+    <div class="question">
+      <div class="kicker">Over to you</div>
+      <p class="q">Where do operators lose online sales? Think about the customers you speak to.</p>
+      <details class="reveal">
+        <summary>Reveal the four leaks</summary>
+        <div class="answer">
+          <div class="grid grid-4">
+            <div class="card"><h4>They start a checkout and leave</h4><p>A guest typed their email only into the payment form, so if they didn't pay, nobody knew who they were.</p></div>
+            <div class="card"><h4>Regulars never hear about plans</h4><p>Someone buys day passes for months without being shown that a plan would cost them less.</p></div>
+            <div class="card"><h4>Customers drift away</h4><p>A weekly regular stops coming, and nobody notices for weeks.</p></div>
+            <div class="card"><h4>Returning visitors start again</h4><p>The cart kept in the browser is cleared after 30 minutes.</p></div>
+          </div>
+          <p style="margin-top:18px;">And when operators <strong>did</strong> market, they couldn't tell what it earned: a sale after an email might have happened anyway.</p>
+        </div>
+      </details>
+    </div>
+
+    <h3>The tools along the customer's journey</h3>
+    <div class="legend">
+      <span class="tag a">On the portal · sends nothing</span>
+      <span class="tag b">Sends on its own</span>
+      <span class="tag c">Waits for review</span>
+      <span class="tag d">Run by the operator</span>
+    </div>
+    <div class="journey">
+      <div class="stage">
+        <div class="step-no">1</div>
+        <h4>Before they buy</h4>
+        <span class="tool-pill d">Promotions<small>Banner, or a pop-up that swaps a welcome code for an email</small></span>
+        <span class="tool-pill b">Browse reminders<small>One email when someone keeps looking without buying</small></span>
+      </div>
+      <div class="stage">
+        <div class="step-no">2</div>
+        <h4>At checkout</h4>
+        <span class="tool-pill a">Checkout offers<small>Extras next to the basket, "book for longer", and a plan that would cost less</small></span>
+      </div>
+      <div class="stage">
+        <div class="step-no">3</div>
+        <h4>When they don't complete the purchase</h4>
+        <span class="tool-pill b">Checkout recovery<small>Emails the basket back, an hour and a day later</small></span>
+        <span class="tool-pill a">Welcome back<small>A bar that takes a returning customer straight back</small></span>
+      </div>
+      <div class="stage">
+        <div class="step-no">4</div>
+        <h4>After they buy</h4>
+        <span class="tool-pill c">Membership offers<small>No plan? The plan that fits how they already buy</small></span>
+        <span class="tool-pill c">Plan upgrades<small>Paying for extras? The bigger plan that covers them</small></span>
+      </div>
+      <div class="stage">
+        <div class="step-no">5</div>
+        <h4>When they stop coming</h4>
+        <span class="tool-pill c">Win-back<small>Regulars gone quiet: what's new, and an optional code</small></span>
+      </div>
+    </div>
+    <div class="anytime">
+      <b>Any time</b>
+      <span><strong>Audiences</strong> pick people by their behaviour. <strong>Campaigns</strong> send them an offer by email, banner or both.</span>
+    </div>
+
+    <div class="callout"><b>The common thread</b>Every tool keeps a small random group back, so it can show what it <strong>added</strong> in money, not every sale that happened after an email.</div>
+  </section>
+
+  <!-- ============ 3 · FOUNDATIONS ============ -->
+  <section class="panel" id="panel-foundations">
+    <div class="panel-head">
+      <div class="kicker">The foundations</div>
+      <h2>The foundations every tool shares</h2>
+      <p>Get these right and every tool makes sense: the checkout record, the comparison group, and the guardrails.</p>
+    </div>
+
+    <h3 class="first"><span class="foundation-num">1</span>Checkout records</h3>
+    <div class="grid grid-split">
+      <div>
+        <p>Nexudus records a <strong>checkout</strong> every time someone starts paying on the Members Portal, and follows it until it's paid or given up. <strong>Marketing &gt; Checkouts</strong> lists who, what, the value, the status, and what brought the visitor.</p>
+        <div class="grid grid-2" style="margin-top:16px;">
+          <div class="card"><h4>Not paid</h4><p>Nothing happened for an hour (unless the operator changes it).</p></div>
+          <div class="card green"><h4>Paid after a reminder</h4><p>A marketing tool brought the customer back.</p></div>
+        </div>
+      </div>
+      <figure class="shot"><div class="frame"><img src="assets/marketing-deck/screens/checkouts-all.png" alt="Marketing > Checkouts list"></div><figcaption>Marketing &gt; Checkouts: every checkout, its status and where the visitor came from.</figcaption></figure>
+    </div>
+
+    <div class="keypoint">
+      <div class="grid keypoint-grid">
+        <div>
+          <b>Key point</b>
+          <p style="margin:0; font-size:19px; line-height:1.5;">Only checkouts where the buyer <strong>said who they are</strong> can be followed up. That's why the new guest <strong>Your details</strong> step matters — without it, a guest checkout is a stranger's basket.</p>
+        </div>
+        <figure class="shot" style="margin:0;"><div class="frame"><img src="assets/marketing-deck/screens/guest-details-setting.png" alt="Settings, Sign-up and checkout, Checkout: Ask guests for their name and email before payment"></div><figcaption>Settings &gt; Sign-up and checkout &gt; Checkout: ask guests for their name and email before payment.</figcaption></figure>
+      </div>
+    </div>
+
+    <h3><span class="foundation-num">2</span>The comparison group</h3>
+    <div class="grid grid-split">
+      <div>
+        <p>Each tool leaves out a <strong>random 10%</strong> of the people it would reach (0–20%, the operator's choice). They get nothing from that tool. Comparing what the two groups spend cancels out the sales that would have happened anyway — so every figure is <strong>extra revenue</strong>, not every sale after an email.</p>
+        <div class="dots" id="dots" aria-label="100 squares: 90 reached, 10 in the comparison group"></div>
+        <div class="dot-key"><span><i></i>Reached by the tool (90%)</span><span><i class="held"></i>Comparison group: gets nothing (10%)</span></div>
+        <blockquote class="say">"About £4,320 more than without it"</blockquote>
+        <p>The result is in words, with a likely range. The Revenue impact page — screenshots, the data rules and the per-tool results — is in <strong>How it's measured</strong>.</p>
+      </div>
+      <figure class="shot"><div class="frame"><img src="assets/marketing-deck/screens/revenue-impact-top.png" alt="Revenue impact page"></div><figcaption>Marketing &gt; Revenue impact works before any tool is on, so every location has a baseline.</figcaption></figure>
+    </div>
+
+    <h3><span class="foundation-num">3</span>The guardrails</h3>
+    <div class="grid grid-3">
+      <div class="card navy"><div class="stat">2</div><h4>Marketing messages per person, per week</h4><p>Shared across <strong>every</strong> marketing tool and the whole network. Operators can set 1–7.</p></div>
+      <div class="card navy"><div class="stat" style="white-space:nowrap; font-size:clamp(32px, 3.6vw, 56px);">21:00–08:00</div><h4>Quiet hours</h4><p>Nothing goes out at night in the location's time zone. Messages wait until the morning.</p></div>
+      <div class="card navy"><div class="stat">100%</div><h4>Unsubscribe link</h4><p>In every marketing email. Texts always need the customer's own yes.</p></div>
+    </div>
+    <p style="margin-top:14px; font-size:16px;">Invoices, booking emails and newsletters aren't affected. Cards, bars and pop-ups on the portal aren't messages, so they don't count.</p>
+
+    <h3><span class="foundation-num">4</span>Review the inbox</h3>
+    <div class="grid grid-2">
+      <div class="card"><img class="icon" src="assets/workflows-deck/icons/check.png" alt=""><h4>Send without waiting for review</h4><p>Off: each email waits under <strong>Inbox &gt; Suggestions</strong> for someone to approve it. On: the agent sends by itself. The emails are the location's own templates, in each language.</p></div>
+      <div class="card"><img class="icon" src="assets/workflows-deck/icons/chat.png" alt=""><h4>Texts and ad tags</h4><p>Texts go through the operator's <strong>own Twilio account</strong>, which bills them directly. Only Checkout recovery's first reminder can be a text. Both live in <strong>Settings &gt; Integrations &gt; Marketing and advertising</strong>.</p></div>
+    </div>
+  </section>
+
+  <!-- ============ 4 · THE TOOLS ============ -->
+  <section class="panel" id="panel-agents">
+  <div class="panel-head">
+    <span class="kicker">The tools</span>
+    <h2>The tools, along the customer's journey</h2>
+    <p>Same five stages as the journey — now each tool shows <strong>what it actually triggers</strong>: an email, a text, a banner, or nothing at all. The letter says how much work it takes to run.</p>
+  </div>
+
+  <div class="grid grid-4">
+    <div class="card green"><span class="letter a">A</span><h4>On the portal, sends nothing</h4><p>You set it up once and it simply displays.</p></div>
+    <div class="card blue"><span class="letter b">B</span><h4>Sends on its own</h4><p>It fires automatically — your job is the wording.</p></div>
+    <div class="card pink"><span class="letter c">C</span><h4>Waits for review</h4><p>It drafts the message; a human approves every send.</p></div>
+    <div class="card orange"><span class="letter d">D</span><h4>Run by the operator</h4><p>The person does the targeting and the sending.</p></div>
+  </div>
+
+  <figure class="shot"><div class="frame"><img src="assets/marketing-deck/screens/agents-revenue.png" alt="Revenue impact by agent"></div><figcaption>How much revenue each agent has recovered since launch — the numbers we quote when an operator asks "is it worth it?"</figcaption></figure>
+
+  <!-- STAGE 1 -->
+  <div class="group-label"><span class="letter" style="background:var(--navy);color:#fff;">1</span><span class="title">Before they buy</span><span class="rule"></span></div>
+
+  <h4 class="tool-name"><span class="tag d">D</span>Promotions<span class="trigger">🖥️ Banner or pop-up — code by email</span></h4>
+  <div class="grid grid-split">
+    <div>
+      <p>A <strong>banner</strong> under the portal's menu, or a <strong>pop-up</strong> over the page. A pop-up can offer a <strong>welcome code</strong> in exchange for an email address.</p>
+      <ul class="card" style="list-style:none; padding:22px 26px;">
+        <li style="margin-bottom:10px;">✉️ The code is <strong>emailed, never shown on screen</strong>, which proves the address is real</li>
+        <li style="margin-bottom:10px;">🎯 Show to everyone, new or returning visitors, or <strong>signed-in customers in an audience</strong></li>
+        <li style="margin-bottom:10px;">🛡️ reCAPTCHA, <strong>New customers only</strong> on by default, max 200 claims a day</li>
+        <li>⏱️ Never during checkout, payment or sign-in; once a week per visitor</li>
+      </ul>
+      <div class="callout"><b>Heads up</b>A new promotion is <strong>On</strong> as soon as it's created. Turn it off to check it first.</div>
+    </div>
+    <figure class="shot"><div class="frame"><img src="assets/marketing-deck/screens/portal-promo-popup.png" alt="Welcome pop-up on the Members Portal"></div><figcaption>The welcome pop-up asks for an email address; the code goes to the inbox.</figcaption></figure>
+  </div>
+
+  <h4 class="tool-name" style="margin-top:26px;"><span class="tag b">B</span>Browse reminders<span class="trigger">✉️ Sends one email — never a discount</span></h4>
+  <div class="grid grid-split">
+    <div>
+      <p>An email to a signed-in member who's been browsing but hasn't booked — "You were looking at these." It fires on its own.</p>
+      <div class="card blue" style="margin-top:14px;"><h4>Why it doesn't discount</h4><p>If it cut prices, it would undercut the <strong>checkout offer</strong> — the customer would learn to browse instead of checking out. So the reminder sells <strong>availability and demand</strong>, not a cheaper price.</p></div>
+      <div class="flow"><span class="chip">They browse</span><span class="arrow">→</span><span class="chip">No booking in 24 hours</span><span class="arrow">→</span><span class="chip">One email</span></div>
+    </div>
+    <figure class="shot"><div class="frame"><img src="assets/marketing-deck/screens/email-browse-reminder.png" alt="Browse reminders email"></div><figcaption>The browse reminder email — the products they looked at, no discount.</figcaption></figure>
+  </div>
+
+  <!-- STAGE 2 -->
+  <div class="group-label"><span class="letter" style="background:var(--navy);color:#fff;">2</span><span class="title">At checkout</span><span class="rule"></span></div>
+
+  <h4 class="tool-name"><span class="tag a">A</span>Checkout offers<span class="trigger">🏷️ Shows offer cards at checkout</span></h4>
+  <div class="grid grid-split">
+    <div>
+      <p>Offer cards next to the basket: book-for-longer price breaks, a suggested membership plan, add-ons. It runs on the portal and <strong>sends nothing</strong> — the offer is part of the page.</p>
+      <div class="card green" style="margin-top:14px;"><h4>What it does</h4><p>Every card is a <strong>price break for committing to more</strong> — longer stay, a plan, an add-on. No flat discounts, so it never trains customers to wait for a deal.</p></div>
+    </div>
+    <figure class="shot"><div class="frame"><img src="assets/marketing-deck/screens/portal-checkout-offer.png" alt="Checkout offers on the portal"></div><figcaption>Offer cards sit next to the basket at checkout.</figcaption></figure>
+  </div>
+
+  <!-- STAGE 3 -->
+  <div class="group-label"><span class="letter" style="background:var(--navy);color:#fff;">3</span><span class="title">When they don't complete the purchase</span><span class="rule"></span></div>
+
+  <h4 class="tool-name"><span class="tag b">B</span>Checkout recovery<span class="trigger">✉️ Email — 1st reminder can be a text</span></h4>
+  <div class="grid grid-split">
+    <div>
+      <p>They reached the payment step and stopped. Their basket is saved; the agent emails it back. The <strong>first reminder can be a text</strong> (opt-in, via Twilio); the second can carry a single-use code.</p>
+      <div class="card blue" style="margin-top:14px;"><h4>The sequence</h4><p>Reminder 1 → reminder 2 → done. Each step waits for the previous one to land or expire, and the whole thing stops the moment they book.</p></div>
+      <div class="flow"><span class="chip">Basket abandoned</span><span class="arrow">→</span><span class="chip">Email 1</span><span class="arrow">→</span><span class="chip">Email 2 (+ code)</span><span class="arrow">→</span><span class="chip">Stops when they book</span></div>
+    </div>
+    <figure class="shot"><div class="frame"><img src="assets/marketing-deck/screens/email-abandoned-checkout.png" alt="Checkout recovery email"></div><figcaption>The recovery email puts their exact basket back in front of them.</figcaption></figure>
+  </div>
+
+  <h4 class="tool-name" style="margin-top:26px;"><span class="tag a">A</span>Welcome back<span class="trigger">🖥️ Bar under the menu — sends nothing</span></h4>
+  <p>A bar under the portal's menu for returning members: "Welcome back — you were looking at these." Same rule as browse reminders: <strong>no discounts</strong>. It displays on the portal and sends nothing.</p>
+
+  <!-- STAGE 4 -->
+  <div class="group-label"><span class="letter" style="background:var(--navy);color:#fff;">4</span><span class="title">After they buy</span><span class="rule"></span></div>
+
+  <div class="grid grid-3">
+    <div>
+      <h4 class="tool-name"><span class="tag c">C</span>Membership offers<span class="trigger">✉️ Email</span></h4>
+      <p>When a booking matches a plan's rules, it <strong>drafts</strong> an email pitching that plan. Nothing goes out until someone approves it.</p>
+    </div>
+    <div>
+      <h4 class="tool-name"><span class="tag c">C</span>Plan upgrades<span class="trigger">✉️ Email</span></h4>
+      <p>Members on a lower plan who keep booking get an email with a <strong>"Switch to…"</strong> button. Also drafted, also reviewed.</p>
+    </div>
+    <div>
+      <h4 class="tool-name"><span class="tag c">C</span>Win-back<span class="trigger">✉️ Email</span></h4>
+      <p>For members who've stopped coming: a comeback email, optionally with a code. Drafted and reviewed, and it lives under <strong>Retention</strong>.</p>
+    </div>
+  </div>
+  <div class="grid grid-3 shot-row">
+    <figure class="shot"><div class="frame"><img src="assets/marketing-deck/screens/email-membership-offer.png" alt="Membership offers email"></div><figcaption>Membership offer email</figcaption></figure>
+    <figure class="shot"><div class="frame"><img src="assets/marketing-deck/screens/email-plan-upgrade-offer.png" alt="Plan upgrade email"></figcaption></figure>
+    <figure class="shot"><div class="frame"><img src="assets/marketing-deck/screens/email-win-back.png" alt="Win-back email"></div><figcaption>Win-back email</figcaption></figure>
+  </div>
+  <div class="callout"><b>Nothing's gone out yet</b> Every one of these is a <strong>draft</strong> until a human approves it. "The agent sent it" is wrong — the agent wrote it, a person sent it.</div>
+
+  <!-- ANY TIME -->
+  <div class="group-label"><span class="letter" style="background:var(--orange);color:#fff;">∞</span><span class="title">Any time — the operator's toolkit</span><span class="rule"></span></div>
+  <div class="grid grid-2">
+    <div>
+      <h4 class="tool-name"><span class="tag d">D</span>Audiences<span class="trigger">👥 Groups people — sends nothing</span></h4>
+      <p>Rule-based groups — "booked twice this year", "no visit in 90 days". They <strong>pick who to reach</strong>; they send nothing themselves.</p>
+    </div>
+    <div>
+      <h4 class="tool-name"><span class="tag d">D</span>Campaigns<span class="trigger">✉️ Email or banner — operator-scheduled</span></h4>
+      <p>The operator picks an audience, writes the message (email, banner, or both) and schedules it. Full walk-through in the <strong>Campaigns</strong> tab.</p>
+    </div>
+  </div>
+</section>
+
+  <!-- ============ 5 · YOUR OWN MARKETING ============ -->
+  <section class="panel" id="panel-marketing">
+    <div class="panel-head">
+      <div class="kicker">The tools</div>
+      <h2>Your own marketing: audiences and campaigns</h2>
+      <p>Group D: the operator builds and starts these. Nothing goes out until a person says so.</p>
+    </div>
+
+    <div class="group-label"><span class="letter d">D</span><span class="title">Audiences: who to reach</span><span class="rule"></span></div>
+    <div class="grid grid-split">
+      <div>
+        <p>A group of people chosen by <strong>rules that read as sentences</strong>. Made of <strong>Customers</strong> or <strong>Newsletter subscribers</strong>, never a mix. A person must match <strong>every</strong> rule.</p>
+        <div class="rule-sentence"><span class="kw">Include</span> anyone who bought <span class="val">a booking (Meeting rooms)</span> at least <span class="val">2</span> times in the last <span class="val">30</span> days</div>
+        <div class="rule-sentence"><span class="kw out">Leave out</span> anyone who <span class="val">has a plan</span></div>
+        <p style="margin-top:14px;">Rules include: Bought something · Hasn't bought for a while · Plan · Spent · Left a checkout · Came from · <strong>Looked at</strong> (only while Browse reminders is on).</p>
+        <div class="callout"><b>An audience sends nothing</b><strong>Who matches</strong> counts people as you edit, and shows how many <strong>can be emailed</strong>. Campaigns, promotions and the <strong>Person joins an audience</strong> workflow trigger use it.</div>
+      </div>
+      <figure class="shot tall"><div class="frame"><img src="assets/marketing-deck/screens/audience-rules.png" alt="Audience rules editor"></div><figcaption>Include picks people out, Leave out takes some back out, and Who matches counts them.</figcaption></figure>
+    </div>
+
+    <div class="group-label"><span class="letter d">D</span><span class="title">Campaigns: send them an offer</span><span class="rule"></span></div>
+    <p>By <strong>email</strong>, <strong>portal banner</strong> or both. <strong>Everyone gets their own single-use code.</strong></p>
+    <div class="flow">
+      <span class="chip muted">Draft</span><span class="arrow">→</span>
+      <span class="chip">Start <small style="font-weight:400;">(2FA)</small></span><span class="arrow">→</span>
+      <span class="chip">Launch: list taken, group drawn</span><span class="arrow">→</span>
+      <span class="chip">Sending</span><span class="arrow">→</span>
+      <span class="chip hot">End + 7 days → results</span>
+    </div>
+    <div class="grid grid-3">
+      <div class="card"><h4>Up to 3 variants</h4><p>A, B and C side by side. Try the same email <strong>with and without</strong> the discount.</p></div>
+      <div class="card"><h4>Revenue decides</h4><p>Variants are compared on <strong>revenue after discounts</strong>, so the winner earns most, not sells most.</p></div>
+      <div class="card"><h4>Once it's started</h4><p>Only the banner's words, picture and button can change. To run it again differently, <strong>Duplicate</strong>.</p></div>
+    </div>
+    <div class="grid grid-2 shot-row">
+      <figure class="shot"><div class="frame"><img src="assets/marketing-deck/screens/campaign-start.png" alt="Start campaign dialog"></div><figcaption>The numbers come before anything is sent.</figcaption></figure>
+      <figure class="shot"><div class="frame"><img src="assets/marketing-deck/screens/portal-campaign-banner.png" alt="Campaign banner on the Members Portal"></div><figcaption>The banner carries the same personal code as the email.</figcaption></figure>
+    </div>
+
+      </section>
+
+  <!-- ============ 6 · THE REPORTS ============ -->
+  <section class="panel" id="panel-reports">
+    <div class="panel-head">
+      <div class="kicker">How it's measured</div>
+      <h2>Revenue impact and the marketing reports</h2>
+      <p>Two halves: <strong>Revenue impact</strong> answers "what did each tool add?", and the <strong>marketing reports</strong> answer "what's happening across all of it". The comparison group behind every figure was Foundation 2.</p>
+    </div>
+
+    <h3 class="first">The Revenue impact page</h3>
+    <div class="grid grid-split">
+      <div>
+        <p><strong>Marketing &gt; Revenue impact</strong> shows online sales, the checkout funnel with the share not paid, and a weekly chart that marks when each tool was switched on. It works <strong>before any tool is on</strong>, so every location has a baseline.</p>
+        <p>Every figure compares the people a tool reached with its held-back comparison group (Foundation 2), so it's stated in words as <strong>extra revenue</strong>, with a likely range.</p>
+      </div>
+      <figure class="shot"><div class="frame"><img src="assets/marketing-deck/screens/revenue-impact-top.png" alt="Revenue impact page"></div><figcaption>Marketing &gt; Revenue impact: sales, the funnel, and what each tool added against its comparison group.</figcaption></figure>
+    </div>
+
+    <div class="grid grid-3" style="margin-top:24px;">
+      <div class="card blue"><div class="stat">30 + 30</div><h4>It needs data</h4><p>30 in the comparison group and 30 reached before a figure shows. Small locations: use a <strong>Custom</strong> period of up to 400 days.</p></div>
+      <div class="card pink"><h4>"After a click" is always bigger</h4><p>It counts every purchase after someone followed a link, including people who would have bought anyway. <strong>Quote the extra revenue.</strong></p></div>
+      <div class="card green"><h4>Counted after discounts</h4><p>A discount that doesn't pay for itself shows up in the figure.</p></div>
+    </div>
+
+    <figure class="shot shot-row"><div class="frame"><img src="assets/marketing-deck/screens/revenue-impact-tools.png" alt="What each tool added table"></div><figcaption>Every tool against its own comparison group. Spot Win-back: "Not enough data yet: 18 of the 30 people we need".</figcaption></figure>
+
+    <div class="question" style="margin-top:28px;">
+      <div class="kicker">Over to you</div>
+      <p class="q">An operator says: "Why would I leave 10% of people out? That's lost money." What do you say?</p>
+      <details class="reveal">
+        <summary>Reveal</summary>
+        <div class="answer"><p><strong>It's the price of knowing.</strong> If a tool would add £1,000 a month reaching everyone, keeping 10% back gives up about £100 of it. In return, the operator gets a figure they can defend to their finance team.</p></div>
+      </details>
+    </div>
+
+
+    <div class="grid grid-2">
+      <div class="card blue"><img class="icon" src="assets/workflows-deck/icons/history.png" alt=""><h4>The Marketing folder</h4><p>In <strong>Reports &gt; Browse</strong>, open the <strong>Marketing</strong> folder (📣). It holds every marketing report, grouped into four families.</p></div>
+      <div class="card green"><img class="icon" src="assets/workflows-deck/icons/wand.png" alt=""><h4>The Marketing overview dashboard</h4><p>A single dashboard that pulls the key figures together at a glance. Both links sit at the bottom of the <strong>Revenue impact</strong> page.</p></div>
+    </div>
+
+    <h3>The four families of reports</h3>
+    <div class="grid grid-4">
+      <div class="card"><span class="letter a">1</span><h4>Online sales</h4><p>Net revenue from paid invoices on the Passport, Members Portal and embedded portal — one figure, plus a monthly-by-channel view.</p></div>
+      <div class="card"><span class="letter b">2</span><h4>Checkouts</h4><p>Seven reports: checkouts started, recovered, by status, by type, by UTM source, and weekly views.</p></div>
+      <div class="card"><span class="letter c">3</span><h4>Customers</h4><p>New customers by acquisition source.</p></div>
+      <div class="card"><span class="letter d">4</span><h4>Contacts &amp; conversions</h4><p>Marketing contacts, contacts by tool versus the comparison group, and conversions by tool and group.</p></div>
+    </div>
+
+    <h3>Read them the same way you read revenue impact</h3>
+    <div class="grid grid-3">
+      <div class="card navy"><h4>Recovered checkouts count when they started</h4><p>A checkout is counted in the week it <strong>began</strong>, not the week it was finally paid.</p></div>
+      <div class="card pink"><h4>Basket value isn't revenue</h4><p>Checkout basket value is tax-included and not yet paid. Revenue comes from the <strong>paid invoice</strong>.</p></div>
+      <div class="card orange"><h4>Per-contact vs per-person differ</h4><p>Conversion reports count each touch, so a person contacted twice counts twice. That's why they don't match the per-person revenue impact figures.</p></div>
+    </div>
+
+    <div class="callout"><b>Trainer note</b>The full set is <strong>14 reports plus the overview dashboard</strong>. Point to the folder and the dashboard, walk through one example from each family, and leave the deep-dive for operators who want it.</div>
+  </section>
+
+  <!-- ============ 7 · SEE IT LIVE ============ -->
+  <section class="panel" id="panel-demo">
+    <div class="panel-head">
+      <div class="kicker">Live walk-through</div>
+      <h2>Five scenarios, in the demo location</h2>
+      <p>Watch for the moments below. Shout if you spot something before it's pointed out.</p>
+    </div>
+
+    <div class="scenario">
+      <div class="badge"><div class="n">1</div><div class="m">3 min</div></div>
+      <div class="card"><h4>Start with their own numbers</h4><p><strong>Marketing &gt; Revenue impact</strong>, then <strong>Marketing &gt; Checkouts</strong>. Point to the two links at the bottom of the Revenue impact page: <strong>Explore the Marketing reports</strong> and the <strong>Marketing overview</strong> dashboard.</p>
+        <div class="look-for"><span>The share of checkouts not paid</span><span>A tool still collecting data</span><span>After a click vs extra revenue</span><span>The reports links at the bottom</span></div></div>
+    </div>
+    <div class="scenario">
+      <div class="badge"><div class="n">2</div><div class="m">6 min</div></div>
+      <div class="card"><h4>Checkout recovery and Welcome back</h4><p>The guest details setting, the agent's defaults, a guest checkout left unpaid, <strong>Send reminder now</strong>, the email, the basket rebuilt, then the Welcome back bar for a signed-in customer.</p>
+        <div class="look-for"><span>The new Your details step</span><span>Finish your order</span><span>Prices checked again</span><span>Finish booking</span></div></div>
+    </div>
+    <div class="scenario">
+      <div class="badge"><div class="n">3</div><div class="m">4 min</div></div>
+      <div class="card"><h4>Checkout offers</h4><p><strong>Marketing &gt; Checkout offers</strong>: Suggested offers, create a booking extra, then see it next to the basket.</p>
+        <div class="look-for"><span>Where and when this offer shows</span><span>Add to booking</span><span>Book for longer</span></div></div>
+    </div>
+    <div class="scenario">
+      <div class="badge"><div class="n">4</div><div class="m">3 min</div></div>
+      <div class="card"><h4>Agents that wait for review</h4><p><strong>Try it on real data</strong> on Membership offers, then the draft waiting in <strong>Inbox &gt; Suggestions</strong>.</p>
+        <div class="look-for"><span>The customer's own figures</span><span>Approve</span><span>Upsell Opportunities = Plan upgrades</span></div></div>
+    </div>
+    <div class="scenario">
+      <div class="badge"><div class="n">5</div><div class="m">4 min</div></div>
+      <div class="card"><h4>Audience, campaign and promotion</h4><p>Build <em>Day-pass buyers without a plan</em>, create a campaign with variant B and no discount, open the start dialog (we won't send it), then preview a pop-up on a phone.</p>
+        <div class="look-for"><span>Who matches vs can be emailed</span><span>The numbers before sending</span><span>Phone preview</span></div></div>
+    </div>
+  </section>
+
+  <!-- ============ 8 · WRAP-UP ============ -->
+  <section class="panel" id="panel-wrap">
+    <div class="panel-head">
+      <div class="kicker">Wrap-up</div>
+      <h2>Take it away</h2>
+    </div>
+
+    <h3 class="first">The five takeaways</h3>
+    <ol class="takeaways">
+      <li><span><strong>The journey</strong>: before they buy, at checkout, when they don't complete the purchase, after they buy, when they stop coming. There's a tool for each.</span></li>
+      <li><span><strong>Four groups</strong>: portal tools that send nothing, agents that send on their own, agents that wait for review, and the operator's own audiences, campaigns and promotions.</span></li>
+      <li><span><strong>Measured honestly</strong>: every tool keeps a random comparison group back. Quote the <strong>extra revenue</strong>, not "after a click".</span></li>
+      <li><span><strong>Shared guardrails</strong>: consent, the cookie banner, 2 marketing messages a week across every tool, quiet hours 21:00–08:00, an unsubscribe link in every email.</span></li>
+      <li><span><strong>Start simple</strong>: Checkout recovery with guest details on, then offers and Welcome back, then the rest.</span></li>
+    </ol>
+
+    <h3>How to position it</h3>
+    <div class="grid grid-3">
+      <div class="card"><img class="icon" src="assets/workflows-deck/icons/history.png" alt=""><h4>Start with their own numbers</h4><p>Revenue impact shows online sales and the share of checkouts not paid, <strong>before any tool is on</strong>.</p></div>
+      <div class="card"><img class="icon" src="assets/workflows-deck/icons/rocket.png" alt=""><h4>Start simple</h4><p>One tool at a time, in the order below.</p></div>
+      <div class="card"><img class="icon" src="assets/workflows-deck/icons/check.png" alt=""><h4>Lead with measurement</h4><p>Quote the extra revenue against the comparison group. "After a click" sits beside it, labelled.</p></div>
+    </div>
+    <div class="flow" style="margin-top:22px;">
+      <span class="chip hot">1 · Checkout recovery + guest details</span><span class="arrow">→</span>
+      <span class="chip">2 · Checkout offers + Welcome back</span><span class="arrow">→</span>
+      <span class="chip">3 · Plan offers, Win-back, Browse reminders</span><span class="arrow">→</span>
+      <span class="chip">4 · Audiences, campaigns, promotions</span>
+    </div>
+    <blockquote class="say">"You already have people who got to the payment page and left. Turn on Checkout recovery and see what it brings back, compared with people who got no reminder."</blockquote>
+
+    <h3>Objections you'll hear</h3>
+    <p>Try answering each one before you reveal it.</p>
+    <div class="grid grid-2">
+      <div class="card"><h4>"We already have an email tool."</h4><details class="reveal light"><summary>Reveal</summary><div class="answer"><p style="color:var(--text-grey);">It doesn't know who left a basket an hour ago, what a plan would have cost a regular buyer, or whether the booking was paid. These tools work from Nexudus's own checkouts and invoices.</p></div></details></div>
+      <div class="card"><h4>"Won't discounts cost us?"</h4><details class="reveal light"><summary>Reveal</summary><div class="answer"><p style="color:var(--text-grey);">Every discount is off by default, personal and single-use, and revenue is counted after discounts. A campaign variant without a discount shows whether the code earns its keep.</p></div></details></div>
+      <div class="card"><h4>"We'll annoy our customers."</h4><details class="reveal light"><summary>Reveal</summary><div class="answer"><p style="color:var(--text-grey);">Two marketing messages a week at most unless they change it, nothing at night, an unsubscribe link in each, and the portal tools send nothing.</p></div></details></div>
+      <div class="card"><h4>"Isn't browse tracking creepy?"</h4><details class="reveal light"><summary>Reveal</summary><div class="answer"><p style="color:var(--text-grey);">It's one email about one item, never says how often they looked, respects cookie choices and opt-outs, and ignores the customer's own pages.</p></div></details></div>
+    </div>
+
+    <div style="margin-top:28px;">
+      <div class="card blue"><h4>Keep learning</h4><p>Customer-facing docs: <a href="https://flow-docs.nexudus.site/marketing/checkout-offers">Checkout offers</a> · <a href="https://flow-docs.nexudus.site/marketing/promotions">Promotions</a>. The internal <a href="https://3.basecamp.com/4291976/buckets/48563592/message_boards/10507800872">Marketing handbook</a> on Basecamp has a post per tool. It's for us, not for customers.</p></div>
+    </div>
+  </section>
+
+</main>
+
+<div class="footer-watermark">Nexudus · Marketing Tools Training</div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot">
+  <button class="close" type="button">Close · Esc</button>
+  <img alt="">
+</div>
+
+<script>
+  // Comparison group dots: 100 squares, 10 held back at fixed "random" positions
+  const held = new Set([3, 17, 26, 38, 44, 59, 63, 71, 86, 92]);
+  const dots = document.getElementById('dots');
+  for (let i = 0; i < 100; i++) {
+    const d = document.createElement('i');
+    if (held.has(i)) d.className = 'held';
+    dots.appendChild(d);
+  }
+
+  // Tabs
+  const tabs = [...document.querySelectorAll('.tab')];
+  const panels = document.querySelectorAll('.panel');
+  function show(i) {
+    tabs.forEach(t => t.classList.remove('active'));
+    panels.forEach(p => p.classList.remove('active'));
+    tabs[i].classList.add('active');
+    document.getElementById('panel-' + tabs[i].dataset.panel).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  tabs.forEach((tab, i) => tab.addEventListener('click', () => show(i)));
+  // Open a tab directly from the URL, e.g. "Visual Aid.html#3"
+  const start = parseInt(location.hash.slice(1), 10);
+  if (start >= 1 && start <= tabs.length) show(start - 1);
+
+  // Screenshot lightbox
+  const lightbox = document.getElementById('lightbox');
+  const lightImg = lightbox.querySelector('img');
+  document.querySelectorAll('figure.shot .frame').forEach(frame => {
+    frame.addEventListener('click', () => {
+      const img = frame.querySelector('img');
+      lightImg.src = img.src;
+      lightImg.alt = img.alt;
+      lightbox.classList.add('open');
+      lightbox.scrollTop = 0;
+    });
+  });
+  lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
+
+  // Keyboard: arrows move between tabs, 1–7 jump to a tab, Esc closes a screenshot
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { lightbox.classList.remove('open'); return; }
+    if (lightbox.classList.contains('open') || e.metaKey || e.ctrlKey || e.altKey) return;
+    const i = tabs.findIndex(t => t.classList.contains('active'));
+    if (e.key === 'ArrowRight' && i < tabs.length - 1) show(i + 1);
+    if (e.key === 'ArrowLeft' && i > 0) show(i - 1);
+    const n = parseInt(e.key, 10);
+    if (n >= 1 && n <= tabs.length) show(n - 1);
+  });
+</script>
+
+</body>
+</html>

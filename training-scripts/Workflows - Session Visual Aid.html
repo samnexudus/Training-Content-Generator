@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Workflows — Session Visual Aid</title>
+<style>
+  @font-face { font-family: "Parkinsans"; src: url("assets/workflows-deck/fonts/Parkinsans-Regular.ttf") format("truetype"); font-weight: 400; }
+  @font-face { font-family: "Parkinsans"; src: url("assets/workflows-deck/fonts/Parkinsans-Medium.ttf") format("truetype"); font-weight: 500; }
+  @font-face { font-family: "Parkinsans"; src: url("assets/workflows-deck/fonts/Parkinsans-SemiBold.ttf") format("truetype"); font-weight: 600; }
+  @font-face { font-family: "Poppins"; src: url("assets/workflows-deck/fonts/Poppins-Regular.ttf") format("truetype"); font-weight: 400; }
+  @font-face { font-family: "Poppins"; src: url("assets/workflows-deck/fonts/Poppins-Medium.ttf") format("truetype"); font-weight: 500; }
+  @font-face { font-family: "Poppins"; src: url("assets/workflows-deck/fonts/Poppins-SemiBold.ttf") format("truetype"); font-weight: 600; }
+
+  :root {
+    --orange: #FE4D00;
+    --orange-pale: #FFF2EC;
+    --orange-light: #FFDACC;
+    --blue: #5757F4;
+    --blue-pale: #F1F4FF;
+    --green: #28B95F;
+    --green-pale: #E0FFF0;
+    --pink: #FF4F95;
+    --pink-pale: #FFF0F5;
+    --navy: #212C6A;
+    --white: #FDFDFD;
+    --bg: #F8F8F8;
+    --border: #D6D4CE;
+    --text-grey: #535060;
+    --medium-grey: #98989F;
+    --black: #151515;
+    --font-head: "Parkinsans", sans-serif;
+    --font-body: "Poppins", sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--bg);
+    color: var(--black);
+    font-size: 18px;
+    line-height: 1.6;
+  }
+
+  /* ---------- Hero header ---------- */
+  .hero {
+    background: var(--navy);
+    color: var(--white);
+    padding: 40px 56px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    right: -120px; top: -120px;
+    width: 420px; height: 420px;
+    border-radius: 48%;
+    background: var(--orange);
+    opacity: 0.14;
+  }
+  .hero-inner { max-width: 1280px; margin: 0 auto; position: relative; z-index: 1; }
+  .logo {
+    height: 42px;
+    filter: brightness(0) invert(1);
+    display: block;
+    margin-bottom: 28px;
+  }
+  .hero-label {
+    font-family: var(--font-head);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 12px;
+  }
+  .hero h1 {
+    font-family: var(--font-head);
+    font-size: 58px;
+    font-weight: 600;
+    line-height: 1.29;
+    max-width: 720px;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--orange);
+  }
+  .hero-sub {
+    margin-top: 16px;
+    font-size: 18px;
+    color: rgba(255,255,255,0.75);
+    max-width: 640px;
+  }
+
+  /* ---------- Tabs ---------- */
+  .tabs {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 56px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .tab {
+    font-family: var(--font-head);
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    border: none;
+    cursor: pointer;
+    background: transparent;
+    color: var(--white);
+    padding: 18px 24px 22px;
+    border-radius: 20px 20px 0 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: background 0.15s ease;
+  }
+  .tab:hover { background: rgba(255,255,255,0.08); }
+  .tab .num {
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.18);
+    color: var(--white);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+  .tab.active {
+    background: var(--bg);
+    color: var(--navy);
+  }
+  .tab.active .num {
+    background: var(--orange);
+    color: var(--white);
+  }
+
+  /* ---------- Panels ---------- */
+  main { max-width: 1280px; margin: 0 auto; padding: 0 56px 80px; }
+  .panel { display: none; animation: fade 0.25s ease; }
+  .panel.active { display: block; }
+  @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  .panel-head { padding: 40px 0 24px; }
+  .panel-head .kicker {
+    font-family: var(--font-head);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 8px;
+  }
+  .panel-head h2 {
+    font-family: var(--font-head);
+    font-size: 48px;
+    font-weight: 600;
+    line-height: 1.29;
+    color: var(--navy);
+  }
+  .panel-head p { margin-top: 12px; color: var(--text-grey); max-width: 720px; font-size: 17px; }
+
+  h3 {
+    font-family: var(--font-head);
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--navy);
+    margin: 36px 0 14px;
+  }
+  h3:first-of-type { margin-top: 8px; }
+  p { color: var(--text-grey); margin-bottom: 12px; }
+  strong { color: var(--black); font-weight: 600; }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.88em;
+    background: var(--orange-pale);
+    color: #a33200;
+    padding: 2px 7px;
+    border-radius: 8px;
+  }
+  a { color: var(--blue); }
+
+  /* ---------- Cards ---------- */
+  .grid { display: grid; gap: 20px; }
+  .grid-2 { grid-template-columns: repeat(2, 1fr); }
+  .grid-3 { grid-template-columns: repeat(3, 1fr); }
+  @media (max-width: 900px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 26px;
+  }
+  .card .icon { width: 44px; height: 44px; margin-bottom: 14px; }
+  .card h4 {
+    font-family: var(--font-head);
+    font-size: 21px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+  .card p, .card li { font-size: 16px; color: var(--text-grey); line-height: 1.55; }
+  .card ul { padding-left: 18px; }
+  .card li { margin-bottom: 6px; }
+  .card li strong { font-size: 16px; }
+
+  .card.orange { background: var(--orange-pale); border-color: #ffc9ae; }
+  .card.orange h4 { color: var(--black); }
+  .card.orange p, .card.orange li { color: var(--text-grey); }
+  .card.orange strong { color: var(--black); }
+  .card.blue { background: var(--blue-pale); border-color: #c5ccff; }
+  .card.green { background: var(--green-pale); border-color: #9ae9b8; }
+  .card.pink { background: var(--pink-pale); border-color: #ffccdf; }
+  .card.navy { background: var(--navy); border: none; }
+  .card.navy h4, .card.navy p, .card.navy li { color: var(--white); }
+  .card.navy strong { color: var(--white); }
+
+  /* ---------- Tables ---------- */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--white);
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    font-size: 16px;
+    margin-bottom: 20px;
+  }
+  th {
+    font-family: var(--font-head);
+    font-weight: 600;
+    text-align: left;
+    background: var(--navy);
+    color: var(--white);
+    padding: 14px 18px;
+    font-size: 16px;
+  }
+  td { padding: 14px 18px; color: var(--text-grey); border-top: 1px solid #ececec; vertical-align: top; }
+  td strong { color: var(--black); }
+  tr td:first-child { white-space: nowrap; }
+
+  /* ---------- Trainer note ---------- */
+  .trainer {
+    background: var(--orange-pale);
+    border-left: 4px solid var(--orange);
+    border-radius: 0 16px 16px 0;
+    padding: 18px 22px;
+    margin: 20px 0;
+    font-size: 16px;
+    color: var(--text-grey);
+  }
+  .trainer b {
+    font-family: var(--font-head);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--orange);
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  /* ---------- Numbered steps ---------- */
+  .steps { list-style: none; counter-reset: step; margin: 8px 0 20px; }
+  .steps li {
+    counter-increment: step;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    margin-bottom: 14px;
+  }
+  .steps li::before {
+    content: counter(step);
+    flex-shrink: 0;
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    background: var(--orange);
+    color: var(--white);
+    font-family: var(--font-head);
+    font-weight: 600;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .steps li span { padding-top: 5px; color: var(--text-grey); font-size: 17px; }
+  .steps li span strong { color: var(--black); }
+
+  /* ---------- Flow strip ---------- */
+  .flow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 16px 0 24px;
+  }
+  .flow .chip {
+    font-family: var(--font-head);
+    font-weight: 600;
+    font-size: 17px;
+    color: var(--white);
+    background: var(--navy);
+    border-radius: 14px;
+    padding: 10px 18px;
+  }
+  .flow .chip.hot { background: var(--orange); }
+  .flow .arrow { color: var(--medium-grey); font-size: 18px; }
+
+  /* ---------- Group headers (trigger groups) ---------- */
+  .group-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 28px 0 14px;
+  }
+  .group-label img { width: 36px; height: 36px; }
+  .group-label span {
+    font-family: var(--font-head);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--navy);
+  }
+  .group-label .rule { flex: 1; height: 1px; background: var(--border); }
+
+  /* ---------- Takeaways ---------- */
+  .takeaways { list-style: none; counter-reset: take; }
+  .takeaways li {
+    counter-increment: take;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    margin-bottom: 16px;
+  }
+  .takeaways li::before {
+    content: counter(take);
+    flex-shrink: 0;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: var(--white);
+    font-family: var(--font-head);
+    font-weight: 600;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .takeaways li:nth-child(even)::before { background: var(--orange); }
+  .takeaways li span { padding-top: 5px; font-size: 17px; color: var(--text-grey); }
+  .takeaways li span strong { color: var(--black); font-size: 17px; }
+
+  .footer-watermark {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 56px 40px;
+    text-align: right;
+    font-family: var(--font-head);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--medium-grey);
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <img class="logo" src="assets/workflows-deck/Logo.png" alt="Nexudus">
+    <div class="hero-label">Nexudus Admin v.5 · Training Session</div>
+    <h1>Workflows — <em>automate the repetitive bits</em>, no code required</h1>
+    <p class="hero-sub">Learn → See it live → Takeaways</p>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-panel="intro"><span class="num">1</span>Intro</button>
+    <button class="tab" data-panel="triggers"><span class="num">2</span>Triggers</button>
+    <button class="tab" data-panel="editor"><span class="num">3</span>Editor &amp; AI</button>
+    <button class="tab" data-panel="examples"><span class="num">4</span>Examples</button>
+    <button class="tab" data-panel="apply"><span class="num">5</span>Wrap-up</button>
+  </nav>
+</header>
+
+<main>
+
+  <!-- ============ INTRO ============ -->
+  <section class="panel active" id="panel-intro">
+    <div class="panel-head">
+      <div class="kicker">Section 0 · Intro</div>
+      <h2>What you'll learn today</h2>
+      <p>By the end of this session you'll be able to:</p>
+    </div>
+
+    <ol class="takeaways">
+      <li><span><strong>Tell the two kinds apart</strong> — workflows create records, automations just run actions.</span></li>
+      <li><span><strong>Match a trigger to a scenario</strong> — your team starts it, customers or visitors start it, or it starts automatically.</span></li>
+      <li><span><strong>Read the workflow editor</strong> — trigger → actions → branches → loops → waits, plus the tools that make workflows rich (math, time difference, handing decisions to a custom AI agent).</span></li>
+      <li><span><strong>Build with the AI builder</strong> — describe what you want, review the proposal, apply it.</span></li>
+      <li><span><strong>Follow a run in Run history</strong> — see why a workflow started, every action it took, and how to fix a failed step.</span></li>
+      <li><span><strong>Spot the automations worth building</strong> — and know where to take your ideas next.</span></li>
+    </ol>
+
+  </section>
+
+  <!-- ============ TRIGGERS ============ -->
+  <section class="panel" id="panel-triggers">
+    <div class="panel-head">
+      <div class="kicker">Section 1 · Learn</div>
+      <h2>How a workflow starts: triggers</h2>
+      <p>Each trigger has its own enable switch — you can change a live trigger's settings without republishing the whole workflow. Group them by <strong>who or what starts them</strong>.</p>
+    </div>
+
+    <div class="group-label"><img src="assets/workflows-deck/icons/team.png" alt=""><span>Your team starts it</span><span class="rule"></span></div>
+    <div class="grid grid-3">
+      <div class="card"><h4>Admin Panel form</h4><p>An admin completes a designed form. <strong>Scenario:</strong> "New customer" form auto-generates and sends the customer document to sign.</p></div>
+      <div class="card"><h4>Admin chat</h4><p>A conversation happens in chat. <strong>Scenario:</strong> "Visitor arriving at 2pm" creates the visit and notifies the desk.</p></div>
+      <div class="card"><h4>Admin URL</h4><p>Someone opens a link. <strong>Scenario:</strong> "Log delivery" button on the mailroom screen starts the delivery workflow.</p></div>
+    </div>
+
+    <div class="group-label"><img src="assets/workflows-deck/icons/customers.png" alt=""><span>Customers or visitors start it</span><span class="rule"></span></div>
+    <div class="grid grid-3">
+      <div class="card"><h4>Public workflow form</h4><p>A customer fills in a public form (anonymous or authenticated, optional captcha). <strong>Scenario:</strong> "Book a tour" creates the booking and emails a confirmation.</p></div>
+      <div class="card"><h4>Completed Form</h4><p>Someone completes one of your Forms. <strong>Scenario:</strong> enquiry-form answers create a lead you can work from.</p></div>
+      <div class="card"><h4>Completed survey</h4><p>A customer completes a survey. <strong>Scenario:</strong> a low support score automatically raises a flag for the CSM.</p></div>
+    </div>
+
+    <div class="group-label"><img src="assets/workflows-deck/icons/trigger.png" alt=""><span>Starts automatically — the Zapier-like power</span><span class="rule"></span></div>
+    <div class="grid grid-3">
+      <div class="card"><h4>Checkout abandoned</h4><p>A checkout session is left unfinished. <strong>Scenario:</strong> send a discount code to nudge them back.</p></div>
+      <div class="card orange"><h4>When a record changes ★</h4><p>Newest &amp; most powerful. A record is created, updated or deleted from anywhere. <strong>Scenario:</strong> invoice crosses 7 days overdue → add late fees.</p></div>
+      <div class="card"><h4>Schedule</h4><p>Recurring cron schedule with time zone and missed-run policy. <strong>Scenario:</strong> Monday 8am occupancy report.</p></div>
+      <div class="card"><h4>CRM stage reached</h4><p>A lead moves to the stage you pick. <strong>Scenario:</strong> "Qualified" → assign owner + follow-up task.</p></div>
+      <div class="card"><h4>Webhook</h4><p>Another system sends a signed HTTP call. <strong>Scenario:</strong> booking engine posts a new booking straight in.</p></div>
+      <div class="card"><h4>Person joins an audience</h4><p>Marketing-gated. <strong>Scenario:</strong> enters "Inactive 60 days" → win-back email.</p></div>
+    </div>
+
+    <h3>Deep-dive: "When a record changes" — three decisions in the Start panel</h3>
+    <div class="grid grid-3">
+      <div class="card blue"><h4>1 · What to watch</h4><p>Pick a <strong>record type</strong> (customers, bookings, invoices, tickets…) and tick <strong>Created / Updated / Deleted</strong>. One record type per workflow.</p></div>
+      <div class="card blue"><h4>2 · Which updates count</h4><p>Any field, or specific fields, plus an <strong>"Only start when…"</strong> condition. <strong>Example:</strong> Invoice → Updated → <code>daysOverdue</code> → "is now 7".</p></div>
+      <div class="card blue"><h4>3 · Use the record in steps</h4><p><code>record.&lt;field&gt;</code> current values · <code>previous.&lt;field&gt;</code> value before the update · <code>event.*</code> what happened and who did it.</p></div>
+    </div>
+
+    <h3>Loop protection — always on</h3>
+    <div class="grid grid-2">
+      <div class="card green"><h4>Safe by design</h4><ul><li>A record-triggered workflow <strong>never restarts itself</strong></li><li>No ping-pong between two record-triggered workflows (unless explicitly allowed)</li></ul></div>
+      <div class="card green"><h4>Noisy? It pauses itself</h4><ul><li>Chains stop at <strong>3</strong>; same-record changes within <strong>60s</strong> merge into one run</li><li>After <strong>10 runs/day</strong> for the same record the trigger auto-pauses and tells you why</li></ul></div>
+    </div>
+  </section>
+
+  <!-- ============ EDITOR & AI ============ -->
+  <section class="panel" id="panel-editor">
+    <div class="panel-head">
+      <div class="kicker">Section 2 · Learn</div>
+      <h2>The editor &amp; making workflows rich</h2>
+      <p>Here's what the editor looks like when a workflow is open.</p>
+    </div>
+
+    <div class="grid grid-3">
+      <div class="card"><img class="icon" src="assets/workflows-deck/icons/editor.png" alt=""><h4>Top bar</h4><p>Draft vN, save states, Undo/Redo, Auto layout, Save, Validate, Preview, Publish.</p></div>
+      <div class="card"><img class="icon" src="assets/workflows-deck/icons/wand.png" alt=""><h4>Canvas &amp; Outline</h4><p>The visual flow of steps, top to bottom — plus a text list of every step for quick navigation.</p></div>
+      <div class="card"><img class="icon" src="assets/workflows-deck/icons/check.png" alt=""><h4>Inspector</h4><p>Click any step to edit its settings on the right. Autosave + local recovery, conflict banner if two people edit at once.</p></div>
+    </div>
+
+    <h3>Two ways to build: by hand or with AI</h3>
+    <div class="grid grid-2">
+      <div class="card pink"><img class="icon" src="assets/workflows-deck/icons/ai.png" alt=""><h4>Create from a description</h4><p>In the <strong>New workflow</strong> dialog: "Not sure? Describe it and let AI choose." Write what you want in plain language — the AI picks the record type, builds a draft, and opens it in the editor.</p></div>
+      <div class="card pink"><img class="icon" src="assets/workflows-deck/icons/chat.png" alt=""><h4>Build with AI in the editor</h4><p>The sparkles button next to Publish. A conversation about the draft you're editing — describe what to add or change and it comes back with a <strong>proposal</strong>.</p></div>
+    </div>
+    <div class="card navy" style="margin-top:20px;">
+      <h4>Every AI answer is a proposal, not a done deal</h4>
+      <p>You review exactly what it would change, then <strong>apply</strong> (one undoable edit) or discard it. New triggers come in <strong>switched off</strong> — nothing goes live without you saying so. And it remembers the conversation, so you can refine over several turns.</p>
+    </div>
+    <div class="flow">
+      <span class="chip">Describe</span><span class="arrow">→</span>
+      <span class="chip">Review the proposal</span><span class="arrow">→</span>
+      <span class="chip">Apply</span><span class="arrow">→</span>
+      <span class="chip">Validate</span><span class="arrow">→</span>
+      <span class="chip hot">Publish</span>
+    </div>
+
+    <h3>The building blocks</h3>
+    <div class="grid grid-3">
+      <div class="card"><img class="icon" src="assets/workflows-deck/icons/trigger.png" alt=""><h4>Trigger</h4><p>The start (covered in Section 1).</p></div>
+      <div class="card"><img class="icon" src="assets/workflows-deck/icons/check.png" alt=""><h4>Action</h4><p>A tool that does something: create/update a record, send an email, add a charge, notify. Picked from the Admin Tool picker.</p></div>
+      <div class="card"><img class="icon" src="assets/workflows-deck/icons/loop.png" alt=""><h4>Branch &amp; Loop</h4><p>Conditional branch with Otherwise/Fallback paths. Repeat an action for each item in a list — e.g. loop over each overdue invoice.</p></div>
+      <div class="card"><img class="icon" src="assets/workflows-deck/icons/wait.png" alt=""><h4>Wait</h4><p>Pause for a set time (1 min–30 days), until a date, or until sending hours. Not allowed inside a loop or with admin form/chat/link triggers.</p></div>
+      <div class="card"><img class="icon" src="assets/workflows-deck/icons/rocket.png" alt=""><h4>Completion route</h4><p>Where a record-creating workflow finishes — which page opens after saving.</p></div>
+      <div class="card"><img class="icon" src="assets/workflows-deck/icons/ai-white.png" alt="" style="filter: brightness(0) saturate(100%) invert(32%) sepia(98%) saturate(1400%) hue-rotate(357deg) brightness(95%) contrast(96%);"><h4>Ask an agent</h4><p>When a step needs <em>judgement</em>, hand it to a custom AI agent — its answer comes back as values the rest of the workflow can use.</p></div>
+    </div>
+
+    <h3>The "tools" that make workflows rich</h3>
+    <table>
+      <tr><th>Tool</th><th>What it does</th><th>Example</th></tr>
+      <tr><td><strong>Value conversions</strong></td><td>Match values, default, another input, multiply, add, wrap in list — simple math on the way in</td><td><code>amountDue × 0.05</code> for the late-fee percentage</td></tr>
+      <tr><td><strong>Time / date values</strong></td><td>Date context values and time-difference calculations</td><td>"Days since the invoice was due"</td></tr>
+      <tr><td><strong>Parameter mappings</strong></td><td>Every input can be Not mapped, Input, Result, Context, or Literal</td><td>Feed the right value from the trigger, a previous step, or a fixed value</td></tr>
+      <tr><td><strong>The AI builder</strong></td><td>Draft the whole workflow (or any part) from plain language, then refine conversationally</td><td>Describe → review the proposal → apply</td></tr>
+      <tr><td><strong>Ask an agent</strong></td><td>Hand a step to a custom AI agent that runs as its own user and asks before it acts</td><td>Read a lead's message; create a sales task only when the answer is yes</td></tr>
+    </table>
+
+    <h3>Validate, preview and publish</h3>
+    <div class="grid grid-3">
+      <div class="card"><h4>Validate</h4><p>Catches wiring problems before you go live.</p></div>
+      <div class="card"><h4>Preview</h4><p>Walks through what a run would do — nothing executes.</p></div>
+      <div class="card orange"><h4>Publish</h4><p>Moves the workflow to Published and makes the trigger live. Live trigger settings apply without republishing.</p></div>
+    </div>
+  </section>
+
+  <!-- ============ EXAMPLES ============ -->
+  <section class="panel" id="panel-examples">
+    <div class="panel-head">
+      <div class="kicker">Section 3 · See it live</div>
+      <h2>Three examples, run for real</h2>
+      <p>Each of these is built and published. We'll trigger each one, then <strong>review what happened in Run history</strong> — the best way to see exactly what a workflow does.</p>
+    </div>
+
+    <div class="card orange" style="margin-bottom:20px;">
+      <h4>Example 1 — Admin form: customer created, document sent to sign</h4>
+      <ol class="steps" style="margin-top:10px;">
+        <li><span>A <strong>New customer</strong> form (admin form trigger) is filled in for a customer with a <strong>private office plan</strong>.</span></li>
+        <li><span>The workflow creates the customer and <strong>generates + sends the document to sign</strong> — no one touches anything else.</span></li>
+        <li><span>In <strong>Run history</strong> you can see <strong>why it started</strong> and every action it took.</span></li>
+      </ol>
+    </div>
+
+    <div class="card blue" style="margin-bottom:20px;">
+      <h4>Example 2 — Record change: late fees on an overdue invoice</h4>
+      <ol class="steps" style="margin-top:10px;">
+        <li><span>The <strong>Late fees</strong> workflow watches Invoices: when <code>daysOverdue</code> hits <strong>7</strong>, it starts.</span></li>
+        <li><span>An invoice crosses the threshold — the workflow fires automatically and adds the late fee.</span></li>
+        <li><span>The run shows how it <strong>looped over the invoice(s)</strong> using <code>record.*</code> / <code>event.*</code> values.</span></li>
+      </ol>
+    </div>
+
+    <div class="card green" style="margin-bottom:20px;">
+      <h4>Example 3 — Checkout abandoned: send discount code</h4>
+      <ol class="steps" style="margin-top:10px;">
+        <li><span>A customer starts a checkout and <strong>leaves it unpaid</strong>.</span></li>
+        <li><span>Because <code>record.status</code> became <strong>Abandoned</strong>, the workflow fires and <strong>sends a discount code</strong> to nudge them back.</span></li>
+        <li><span>Run history shows exactly which step did what.</span></li>
+      </ol>
+    </div>
+
+    <h3>Reviewing Run history — the payoff</h3>
+    <div class="grid grid-2">
+      <div class="card"><img class="icon" src="assets/workflows-deck/icons/history.png" alt=""><h4>What every run tells you</h4><ul><li><strong>Why it started</strong> — trigger, record/event, fields changed</li><li><strong>Each action</strong> in order, with inputs/outputs</li><li><strong>Any rollback</strong> if a step failed part-way</li></ul></div>
+      <div class="card"><img class="icon" src="assets/workflows-deck/icons/schedule.png" alt=""><h4>Run statuses</h4><p>Pending · Running · Waiting · Succeeded · Failed · Cancelled · Action required. You can <strong>Cancel</strong> a Waiting or Action-required run.</p></div>
+    </div>
+  </section>
+
+  <!-- ============ APPLY & WRAP-UP ============ -->
+  <section class="panel" id="panel-apply">
+    <div class="panel-head">
+      <div class="kicker">Section 4 · Wrap-up</div>
+      <h2>The takeaways — and where to go next</h2>
+    </div>
+
+    <div class="card orange" style="margin-bottom:24px;">
+      <h4>Basecamp project — questions, ideas, sharing</h4>
+      <p style="margin-top:6px;"><strong>Link:</strong> <a href="#" style="color:var(--orange); font-weight:600;">the Basecamp project</a></p>
+      <div class="grid grid-3" style="margin-top:16px;">
+        <div><h4 style="font-size:16px;">Questions</h4><p>Anything that came up today, or hits you later while you're trying to build something.</p></div>
+        <div><h4 style="font-size:16px;">Ideas</h4><p>Workflows you'd like to automate in your own space — post them as they come; we'll review together.</p></div>
+        <div><h4 style="font-size:16px;">Sharing</h4><p>Once you've built (or tweaked) a workflow, share it so the group can see how you solved it.</p></div>
+      </div>
+    </div>
+
+    <h3>The five takeaways</h3>
+    <ol class="takeaways">
+      <li><span><strong>Two kinds</strong> — workflows create records, automations just run actions.</span></li>
+      <li><span><strong>Triggers, by who starts them</strong> — your team (admin form/chat/URL), customers (public form, completed form, survey), or automatically (checkout abandoned, record change, schedule, CRM stage, webhook, audience).</span></li>
+      <li><span><strong>The editor</strong> — trigger → actions → branches → loops → waits, enriched with math, time-difference, and "Ask an agent" for judgement.</span></li>
+      <li><span><strong>The AI builder</strong> — describe what you want, review the proposal, apply it; it drafts, you decide.</span></li>
+      <li><span><strong>Safe by design</strong> — drafts don't run until published, loop protection is always on, and everything is logged in Run history.</span></li>
+    </ol>
+
+    <div class="card blue">
+      <h4>Keep learning</h4>
+      <p>Docs: <a href="https://flow-docs.nexudus.site/workflows/triggers/record-change">record-change triggers</a> · <a href="https://flow-docs.nexudus.site/ai/agents/custom-agents">custom agents</a>. Questions and workflow ideas go in the Basecamp project — we'll review them together.</p>
+    </div>
+  </section>
+
+
+</main>
+
+<div class="footer-watermark">Nexudus · Workflows Training</div>
+
+<script>
+  const tabs = document.querySelectorAll('.tab');
+  const panels = document.querySelectorAll('.panel');
+  tabs.forEach(tab => tab.addEventListener('click', () => {
+    tabs.forEach(t => t.classList.remove('active'));
+    panels.forEach(p => p.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById('panel-' + tab.dataset.panel).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }));
+  // Keyboard: arrow keys move between tabs
+  document.querySelector('.tabs').addEventListener('keydown', e => {
+    const i = [...tabs].findIndex(t => t.classList.contains('active'));
+    if (e.key === 'ArrowRight' && i < tabs.length - 1) tabs[i + 1].click();
+    if (e.key === 'ArrowLeft' && i > 0) tabs[i - 1].click();
+  });
+</script>
+
+</body>
+</html>
