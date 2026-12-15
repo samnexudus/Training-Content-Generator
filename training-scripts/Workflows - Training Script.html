@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Internal Training Session Brief: Workflows (Nexudus Admin v.5)</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.6;
+            color: #1a1a2e;
+            background-color: #f8f9fa;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+            padding: 3rem;
+        }
+
+        h1 {
+            font-size: 2rem;
+            color: #0f1b44;
+            margin-bottom: 0.5rem;
+            border-bottom: 3px solid #6c5ce7;
+            padding-bottom: 0.75rem;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            color: #0f1b44;
+            margin-top: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        h3 {
+            font-size: 1.2rem;
+            color: #2d3436;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        h4 {
+            font-size: 1.05rem;
+            color: #2d3436;
+            margin-top: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        p { margin-bottom: 0.9rem; }
+
+        ul, ol { margin: 0.5rem 0 1rem 1.5rem; }
+        li { margin-bottom: 0.4rem; }
+
+        .meta { font-size: 1.05rem; color: #636e72; margin-bottom: 1.5rem; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            font-size: 0.95rem;
+        }
+
+        th {
+            background-color: #6c5ce7;
+            color: #fff;
+            text-align: left;
+            padding: 0.75rem 1rem;
+            font-weight: 600;
+        }
+
+        td { padding: 0.75rem 1rem; border-bottom: 1px solid #dfe6e9; }
+        tr:nth-child(even) { background-color: #f8f9fa; }
+
+        code {
+            background: #eef0fb;
+            color: #4a3f9e;
+            padding: 0.15rem 0.4rem;
+            border-radius: 4px;
+            font-family: 'SF Mono', Menlo, Consolas, monospace;
+            font-size: 0.88em;
+        }
+
+        .ui { font-weight: 600; color: #0f1b44; }
+
+        blockquote {
+            border-left: 4px solid #6c5ce7;
+            background: #f5f4ff;
+            padding: 0.75rem 1rem;
+            margin: 1rem 0;
+            border-radius: 0 6px 6px 0;
+            color: #2d3436;
+        }
+        blockquote p { margin-bottom: 0; }
+
+        .trainer-note {
+            border-left: 4px solid #fdcb6e;
+            background: #fffbea;
+            padding: 0.75rem 1rem;
+            margin: 1rem 0;
+            border-radius: 0 6px 6px 0;
+            color: #5a4a12;
+        }
+        .trainer-note strong { color: #8a6d1a; }
+
+        .section-badge {
+            display: inline-block;
+            background: #6c5ce7;
+            color: #fff;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 0.2rem 0.7rem;
+            border-radius: 20px;
+            margin-right: 0.5rem;
+            vertical-align: middle;
+        }
+
+        .group-badge {
+            display: inline-block;
+            background: #0f1b44;
+            color: #fff;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.15rem 0.6rem;
+            border-radius: 20px;
+            margin-right: 0.5rem;
+            vertical-align: middle;
+        }
+
+        .divider { border: none; border-top: 1px solid #dfe6e9; margin: 2.5rem 0; }
+
+        .checklist li { list-style: none; margin-bottom: 0.5rem; }
+        .checklist li::before { content: "☐ "; color: #6c5ce7; font-weight: bold; }
+
+        a { color: #6c5ce7; }
+
+        .scenario {
+            background: #f0fdf6;
+            border-left: 3px solid #00a86b;
+            padding: 0.5rem 0.9rem;
+            margin: 0.4rem 0 0.6rem 0;
+            border-radius: 0 6px 6px 0;
+            font-size: 0.95rem;
+        }
+        .scenario strong { color: #007a4d; }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <h1>Internal Training Session Brief: Workflows</h1>
+    <p class="meta">Nexudus Admin v.5 &nbsp;·&nbsp; Session dates: [TBC] &nbsp;·&nbsp; Customer-facing roles — [date], [in-person / remote]</p>
+
+    <h2>Objectives</h2>
+    <p>Learners will:</p>
+    <ul>
+        <li>Understand what Workflows are and the two kinds — a <strong>workflow</strong> (creates a record) and an <strong>automation</strong> (runs actions only)</li>
+        <li>Explain the different ways a workflow or automation can start, grouped by <strong>who or what starts it</strong> (your team, customers/visitors, or automatically)</li>
+        <li>Match each trigger to the real-world scenario it's best for</li>
+        <li>Understand the workflow editor: triggers, actions, branches, loops, waits, and the "tools" that make workflows rich (time difference, math, handing off to a custom AI agent)</li>
+        <li>Use the <strong>AI builder</strong> to draft and refine a workflow from plain-language descriptions — and know when to check its work</li>
+        <li>Be able to validate, publish and review the run history of a workflow</li>
+        <li>Explain the loop-protection rules so workflows don't set each other off</li>
+    </ul>
+
+    <h2>Considerations for this session</h2>
+    <ul>
+        <li>The <strong>record-change trigger</strong> ("Zapier-like" workflows) is the newest part of the module — give it the most time in the triggers section.</li>
+        <li>Marketing steps (audience trigger, marketing templates, marketing actions) are gated behind the <code>Workflows.MarketingSteps.Enabled</code> setting. Only cover them if the demo space has that enabled.</li>
+        <li>Keep the "stay in Nexudus vs. use Zapier/webhooks" guidance clear: if both ends of the automation live in Nexudus, do it in Nexudus; only reach for Zapier/webhooks when the other end is a different app (Slack, Sheets, Mailchimp, etc.).</li>
+        <li>Reference docs: <a href="https://flow-docs.nexudus.site/workflows/triggers/record-change">flow-docs.nexudus.site/workflows/triggers/record-change</a></li>
+    </ul>
+
+    <h2>Required set up</h2>
+    <ul>
+        <li>A demo space with the <strong>Workflows</strong> module enabled</li>
+        <li><strong>Pre-built example workflows</strong> (already created and published) so you can show them running:
+            <ol>
+                <li><em>Customer created → generate &amp; send document to sign</em> (admin form trigger)</li>
+                <li><em>Invoice 7 days overdue → add late fees</em> (record-change trigger, with a loop over invoices)</li>
+                <li><em>Checkout abandoned → send discount code</em> (checkout-abandoned trigger)</li>
+            </ol>
+        </li>
+        <li>At least one existing customer record and one invoice that can be made overdue</li>
+        <li>A checkout session that can be abandoned</li>
+        <li>If covering marketing: the <code>Workflows.MarketingSteps.Enabled</code> setting turned on, plus an audience</li>
+        <li>If covering "Ask an agent": at least one <strong>custom agent</strong> created under <strong>Your agents</strong> (AI Agents page)</li>
+        <li>Confirm the <strong>AI builder</strong> works in the demo space (test "Describe it and let AI choose" on the New workflow dialog and the <strong>Build with AI</strong> panel in the editor)</li>
+        <li>Backup screenshots of the editor and the Start panel in case of connectivity issues</li>
+    </ul>
+
+    <hr class="divider">
+
+    <h2><span class="section-badge">Intro</span></h2>
+    <p>Thanks for joining today.</p>
+    <p>Our focus in this session is <strong>Workflows</strong> — how to automate the repetitive bits of your day inside Nexudus, without writing any code. Think of it as Zapier-like automations living inside Nexudus.</p>
+    <p>This will be a mix of explanation and a live demo, so please feel free to ask questions throughout. We'll work through three parts:</p>
+    <ul>
+        <li><strong>Learn:</strong> What Workflows are and the two kinds · The different ways they can start (triggers), grouped by who or what starts them · How the editor works — triggers, actions, branches, loops, waits — and the tools that make workflows rich, including building with AI</li>
+        <li><strong>Demonstrate:</strong> Walk through the pre-built example workflows · Actually run them and review what happened in the Run history</li>
+        <li><strong>Apply:</strong> Point everyone to the Basecamp project where they can keep asking questions and sharing workflow ideas</li>
+    </ul>
+
+    <h2><span class="section-badge">Learn</span> Section 1 — Triggers (15 minutes)</h2>
+
+    <h3>What Workflows are (quick framing)</h3>
+    <p>A <strong>workflow</strong> is a set of steps and actions that Nexudus runs for you, starting from a <strong>trigger</strong>. There are <strong>two kinds</strong>:</p>
+    <table>
+        <thead>
+            <tr><th>Kind</th><th>What it does</th><th>Target record</th></tr>
+        </thead>
+        <tbody>
+            <tr><td><strong>Workflow</strong></td><td>Creates a record (a visitor, a booking, a customer) and then runs actions around it</td><td>Has a target record — "what record would you like to create?"</td></tr>
+            <tr><td><strong>Automation</strong></td><td>Creates nothing of its own; it only runs actions when something happens</td><td>No record — pick "No record: automation"</td></tr>
+        </tbody>
+    </table>
+    <p>Every workflow starts as a <strong>draft</strong> — nothing runs until you <strong>publish</strong> it. Status moves <strong>Draft → Published → Archived</strong>.</p>
+    <div class="trainer-note"><strong>Trainer note:</strong> Land this in 60 seconds. The rest of the session is about <em>how they start</em> (triggers) and <em>what they do</em> (steps).</div>
+
+    <h3>How a workflow starts: triggers</h3>
+    <p>A <strong>trigger</strong> is the thing that makes a workflow start. Each trigger has its own enable switch, and you can change a live trigger's settings <strong>without republishing</strong> the whole workflow.</p>
+    <p>The main trigger types fall into three groups, based on <strong>who or what starts them</strong>. For each, think about the scenario it's built for.</p>
+
+    <h4><span class="group-badge">1</span>Your team starts it</h4>
+    <p>These fire when someone on the team does something in the Admin Panel.</p>
+    <ul>
+        <li><strong>Admin Panel form</strong> — an admin completes a designed form in the Admin Panel.
+            <div class="scenario"><strong>Scenario:</strong> An admin fills in a "New customer" form for a customer with a private office plan assigned. The workflow <strong>automatically generates and sends the customer document to sign</strong> — no copy-pasting, no forgetting the paperwork.</div>
+        </li>
+        <li><strong>Admin chat</strong> — a conversation happens in chat.
+            <div class="scenario"><strong>Scenario:</strong> A host messages "visitor arriving at 2pm" and the workflow creates the visit and notifies the desk.</div>
+        </li>
+        <li><strong>Admin URL</strong> — someone opens a link (e.g. a button on another screen).
+            <div class="scenario"><strong>Scenario:</strong> A "Log delivery" button on the mailroom screen starts the delivery workflow.</div>
+        </li>
+    </ul>
+
+    <h4><span class="group-badge">2</span>Customers or visitors start it</h4>
+    <p>These fire when a customer or visitor completes something.</p>
+    <ul>
+        <li><strong>Public workflow form</strong> — a customer fills in a public form (the URL is shared, access can be anonymous or authenticated, with optional captcha).
+            <div class="scenario"><strong>Scenario:</strong> A "Book a tour" form on your website creates the booking and emails a confirmation.</div>
+        </li>
+        <li><strong>Completed Form</strong> — someone completes one of your <strong>Forms</strong> (the form you pick in the trigger).
+            <div class="scenario"><strong>Scenario:</strong> Answers to an enquiry form create a lead, so every submission turns into a record you can work from.</div>
+        </li>
+        <li><strong>Completed survey</strong> — a customer completes a survey.
+            <div class="scenario"><strong>Scenario:</strong> After a support survey, a low score automatically raises a flag for the CSM.</div>
+        </li>
+    </ul>
+
+    <h4><span class="group-badge">3</span>Starts automatically</h4>
+    <p>These fire on their own, driven by data, time, or external events. This is where the "Zapier-like" power lives.</p>
+    <ul>
+        <li><strong>Checkout abandoned</strong> — a checkout session is left unfinished.
+            <div class="scenario"><strong>Scenario:</strong> A customer abandons checkout; the workflow <strong>sends a discount code</strong> to nudge them back. (Under the hood this is a preset of the record-change trigger — checkout session, Updated, status = Abandoned.)</div>
+        </li>
+        <li><strong>When a record changes</strong> <em>(new — the headline)</em> — a record of one type is created, updated or deleted, from anywhere (Admin Panel, Members Portal, API, imports, or another workflow).
+            <div class="scenario"><strong>Scenario:</strong> <strong>Add late fees when an invoice is 7 days overdue.</strong> Watch the Invoice record, Updated event, field <strong>daysOverdue</strong>, with the condition <em>"daysOverdue is now 7."</em> The workflow adds the late-fee charge to the account.</div>
+        </li>
+        <li><strong>Schedule</strong> — on a recurring cron schedule (presets or custom, with a time zone and missed-run policy).
+            <div class="scenario"><strong>Scenario:</strong> Every Monday 8am, generate last week's occupancy report.</div>
+        </li>
+        <li><strong>CRM stage reached</strong> — a lead moves to the stage you pick on the CRM board.
+            <div class="scenario"><strong>Scenario:</strong> When a lead reaches "Qualified," the workflow assigns an owner and creates a follow-up task.</div>
+        </li>
+        <li><strong>Webhook</strong> — another system sends Nexudus a signed HTTP call.
+            <div class="scenario"><strong>Scenario:</strong> Your booking engine posts a new booking straight into Nexudus.</div>
+        </li>
+        <li><strong>Person joins an audience</strong> <em>(marketing)</em> — someone newly matches a marketing audience.
+            <div class="scenario"><strong>Scenario:</strong> A customer enters the "Inactive 60 days" audience; the workflow kicks off a win-back email.</div>
+        </li>
+    </ul>
+    <div class="trainer-note"><strong>Trainer note:</strong> Don't lecture through all eleven. Pick the three worked examples (admin form, record change, checkout abandoned) and go deeper on those; let the rest be a quick "and there's also…" pass. Ask the group to guess the scenario for a couple before you reveal it.</div>
+
+    <h3>Deep-dive: "When a record changes"</h3>
+    <p>Because this is the newest and most powerful trigger, spend extra time here. In the <span class="ui">Start</span> panel you make <strong>three decisions</strong>:</p>
+    <p><strong>1. What to watch.</strong> Pick a <strong>record type</strong> (customers, bookings, contracts, invoices, tickets, leads, events, checkouts — pretty much everything; settings and logins are excluded) and tick which events count: <strong>Created</strong>, <strong>Updated</strong>, <strong>Deleted</strong>. One record type per workflow.</p>
+    <p><strong>2. Which updates count.</strong> For "Updated," catch <strong>any field</strong> change, or narrow to <strong>specific fields</strong>. Add an <strong>"Only start when…"</strong> condition checked against the record's values.</p>
+    <blockquote><p><strong>Example:</strong> watch <strong>Invoice</strong>, <strong>Updated</strong>, field <strong>daysOverdue</strong>, condition <em>"daysOverdue is now 7"</em> — so it fires exactly when an invoice crosses into late territory.</p></blockquote>
+    <p><strong>3. Use the record in the steps.</strong> Inside the steps you reference:</p>
+    <ul>
+        <li><code>record.&lt;field&gt;</code> — the record's current values</li>
+        <li><code>previous.&lt;field&gt;</code> — the value <em>before</em> the update (only for changed fields)</li>
+        <li><code>event.*</code> — what happened and who did it</li>
+    </ul>
+    <p>So the late-fees workflow can read <code>record.amountDue</code>, compute the fee, and log <code>event.who</code> made the change.</p>
+
+    <h3>Keeping workflows from looping</h3>
+    <p>Because a record change can come from <em>another workflow</em>, Nexudus has <strong>loop protection that's always on</strong>:</p>
+    <ul>
+        <li>A record-triggered workflow <strong>never restarts itself</strong>.</li>
+        <li>Two record-triggered workflows don't ping-pong each other — <strong>unless</strong> a trigger explicitly allows it ("Also start when another record-triggered workflow makes the change").</li>
+        <li>Chains stop at <strong>3</strong>; changes to the same record within <strong>60 seconds</strong> merge into one run; after <strong>10 runs in a day</strong> for the same record the trigger <strong>auto-pauses</strong> and tells you why.</li>
+        <li>Runs act as the <strong>chosen execution user</strong> (there's no "signed-in user" at trigger time), and <strong>Run history</strong> shows every run and <strong>why it started</strong>.</li>
+    </ul>
+    <div class="trainer-note"><strong>Trainer note:</strong> Land the <em>idea</em> — "you can't get stuck in an infinite loop, and if something gets noisy it pauses itself and explains why."</div>
+
+    <h2><span class="section-badge">Learn</span> Section 2 — The editor &amp; making workflows rich (15 minutes)</h2>
+
+    <h3>The interface</h3>
+    <p>Open one of the pre-built workflows so the group can see the layout:</p>
+    <ul>
+        <li><strong>Top bar</strong> — Draft vN, save states, Undo/Redo, Auto layout, <span class="ui">Save</span>, <span class="ui">Validate</span>, <span class="ui">Preview</span>, <span class="ui">Publish</span>.</li>
+        <li><strong>Canvas</strong> — the visual flow of steps, top to bottom.</li>
+        <li><strong>Outline</strong> — a text list of every step for quick navigation.</li>
+        <li><strong>Inspector</strong> — click any step to edit its settings on the right.</li>
+        <li>Autosave + local recovery, and a conflict banner if two people edit at once.</li>
+    </ul>
+
+    <h3>Two ways to build: by hand or with AI</h3>
+    <p>You don't have to start from an empty canvas. The <strong>AI builder</strong> is part of the normal build process:</p>
+    <ul>
+        <li><strong>When you create a workflow</strong> — in the <em>New workflow</em> dialog you can pick a template, or choose <span class="ui">Not sure? Describe it and let AI choose</span> and write what you want in plain language (e.g. "when a booking is cancelled more than 24h ahead, email the customer a refund confirmation"). The AI picks the record type, builds a draft for you, and opens it in the editor.</li>
+        <li><strong>Inside the editor — "Build with AI"</strong> — the sparkles button next to Publish. It's a conversation about the draft you're editing: describe what to add or change ("after creating the record, add a follow-up task for the team"), and it comes back with a <strong>proposal</strong>.</li>
+        <li><strong>Every AI answer is a proposal, not a done deal.</strong> You review exactly what it would change, then <strong>apply</strong> it (one undoable edit) or discard it. New triggers it adds come in <strong>switched off</strong>, so nothing goes live without you saying so.</li>
+        <li><strong>It remembers the conversation</strong> — follow-ups like "make that optional" read in context, so you can refine over several turns.</li>
+    </ul>
+    <p>The pattern to teach: <strong>describe → review the proposal → apply → validate → publish.</strong> The AI does the first draft; you stay in control of every step after that.</p>
+    <div class="trainer-note"><strong>Trainer note:</strong> Demo this live — either start a workflow from a description, or open one of the examples and ask Build with AI for a small change (e.g. "add a wait of 1 day before the email"). Point out the proposal diff before applying.</div>
+
+    <h3>The building blocks</h3>
+    <p>A workflow is a chain of these:</p>
+    <ul>
+        <li><strong>Trigger</strong> — the start (covered above).</li>
+        <li><strong>Action</strong> — a tool that does something: create/update a record, send an email, add a charge, notify. Picked from the <span class="ui">Admin Tool picker</span>.</li>
+        <li><strong>Branch</strong> — a <span class="ui">Conditional branch</span> with an <span class="ui">Otherwise</span> / <span class="ui">Fallback</span> path, using operators (e.g. "if <code>record.status = Abandoned</code>, do X, otherwise do Y").</li>
+        <li><strong>Loop</strong> — <strong>repeat an action for each item</strong> in a list.
+            <div class="scenario"><strong>Example:</strong> the late-fees workflow loops over <strong>each overdue invoice</strong> and adds the fee to each one.</div>
+        </li>
+        <li><strong>Wait</strong> — pause the workflow for a set time (1 min–30 days), until a date, or until sending hours. (Not allowed inside a loop, and not with admin form/chat/link triggers.)</li>
+        <li><strong>Completion / success route</strong> — where a record-creating workflow finishes (which page to open after saving).</li>
+    </ul>
+
+    <h3>The "tools" that make workflows rich</h3>
+    <p>Beyond basic actions, you can enrich a workflow with:</p>
+    <ul>
+        <li><strong>Value conversions</strong> on any parameter mapping: <span class="ui">Match values, Use a default, Use another input, Multiply, Add number, Wrap in list</span> — i.e. simple <strong>math</strong> on the way in (e.g. <code>amountDue × 0.05</code> for the late-fee percentage).</li>
+        <li><strong>Time / date values</strong> — date context values and <strong>time-difference</strong> calculations (e.g. "days since the invoice was due," or "how long between created and now") to drive conditions and messages.</li>
+        <li><strong>Parameter mappings</strong> — every input can be <span class="ui">Not mapped, Input, Result, Context, or Literal</span>, so you can feed the right value from the trigger, a previous step's result, or a fixed value.</li>
+        <li><strong>The AI builder</strong> — draft the whole workflow (or any part of it) from a plain-language description, then refine it conversationally with Build with AI (see above).</li>
+        <li><strong>Handing off to a custom AI agent ("Ask an agent")</strong> — when a step needs <em>judgement</em> rather than a fixed rule, hand it to one of the location's <strong>custom agents</strong>. You give the agent the record and a question; its answer comes back as values the rest of the workflow can use.
+            <div class="scenario"><strong>Example:</strong> read a new lead's message and decide whether they want a tour and which day suits them; the workflow only creates a sales task <strong>when the answer is yes</strong>.</div>
+            <p style="margin:0.4rem 0 0 0;">Custom agents run as their own user with only the access you give them; out of the box they <strong>ask before they act</strong> (changes wait in the Inbox for approval). Docs: <a href="https://flow-docs.nexudus.site/ai/agents/custom-agents">flow-docs.nexudus.site/ai/agents/custom-agents</a></p>
+        </li>
+    </ul>
+    <div class="trainer-note"><strong>Trainer note:</strong> This is the "how flexible is this, really?" moment. Show the conversions dropdown on a real field, and the Ask-an-agent step, so the group sees it's not just if/then.</div>
+
+    <h3>Validate, preview and publish</h3>
+    <ul>
+        <li><span class="ui">Validate</span> — catches wiring problems before you go live.</li>
+        <li><span class="ui">Preview</span> — walks through what a run would do (nothing executes).</li>
+        <li><span class="ui">Publish</span> — moves the workflow to <span class="ui">Published</span> and makes the trigger live. Live trigger settings apply without republishing.</li>
+    </ul>
+
+    <h2><span class="section-badge">Do</span> Section 3 — Watch the examples run (20 minutes)</h2>
+    <div class="trainer-note"><strong>Trainer note:</strong> The three example workflows are already built and published. The point here is to <strong>run each one for real</strong> and then <strong>review what happened in Run history</strong> — that's the "aha" moment. Narrate each step.</div>
+
+    <h3>Example 1 — Admin form: customer created, document sent to sign</h3>
+    <ol>
+        <li>Open the <em>New customer</em> workflow (admin form trigger).</li>
+        <li>Fill in the form for a customer with a <strong>private office plan</strong> assigned.</li>
+        <li>Submit. Watch the workflow create the customer and <strong>generate + send the document to sign</strong>.</li>
+        <li>Open <span class="ui">Run history</span> → find the run → see <strong>why it started</strong> (the form submission) and each action it took.</li>
+    </ol>
+
+    <h3>Example 2 — Record change: late fees on an overdue invoice</h3>
+    <ol>
+        <li>Open the <em>Late fees</em> workflow (record-change trigger on <strong>Invoice</strong>, field <strong>daysOverdue</strong>, condition = 7).</li>
+        <li>Make an invoice <strong>7 days overdue</strong> (update the record so it crosses the threshold).</li>
+        <li>Wait ~a minute, then open <span class="ui">Run history</span>.</li>
+        <li>Review the run — note how it <strong>looped over the invoice(s)</strong> and added the fee, and how <code>record.*</code> / <code>event.*</code> values were used.</li>
+    </ol>
+
+    <h3>Example 3 — Checkout abandoned: send discount code</h3>
+    <ol>
+        <li>Open the <em>Checkout abandoned</em> workflow.</li>
+        <li>Start a checkout and <strong>abandon</strong> it (leave it unpaid).</li>
+        <li>Wait ~a minute, then open <span class="ui">Run history</span>.</li>
+        <li>Review the run — the discount-code step fired because <code>record.status</code> became <strong>Abandoned</strong>.</li>
+    </ol>
+
+    <h3>Reviewing Run history (the payoff)</h3>
+    <p>For each run, walk the group through:</p>
+    <ul>
+        <li><strong>Why it started</strong> — which trigger, which record/event, which fields changed.</li>
+        <li><strong>Each action</strong> it took, in order, and the inputs/outputs.</li>
+        <li>The <strong>status</strong> — Pending, Running, Waiting, Succeeded, Failed, Cancelled, Action required (you can <strong>Cancel</strong> a Waiting or Action-required run).</li>
+        <li>Any <strong>rollback</strong> if a step failed part-way.</li>
+    </ul>
+    <div class="trainer-note"><strong>Trainer note:</strong> Encourage the group to spot something in the run detail before you point it out — "what made this one start? what did it actually do?"</div>
+
+    <h2><span class="section-badge">Apply</span> Section 4 (10 minutes)</h2>
+
+    <h3>Basecamp project — keep the conversation going</h3>
+    <p>Introduce the <strong>Basecamp project</strong> we've set up for this group (link: <em>TBD — paste the Basecamp project link</em>):</p>
+    <ul>
+        <li><strong>Questions</strong> — anything that came up today, or anything that hits you later while you're trying to build something.</li>
+        <li><strong>Ideas</strong> — workflows you'd like to automate in your own space. Post them as they come to you; we'll review them together and pick candidates to build.</li>
+        <li><strong>Sharing</strong> — once you've built (or tweaked) a workflow, share it here so the rest of the group can see how you solved it.</li>
+    </ul>
+    <div class="trainer-note"><strong>Trainer note:</strong> Frame it as the place to post an idea <em>before</em> you try to build it — a one-line description of the trigger and the outcome is enough for us to help.</div>
+
+    <h3>Optional hands-on activity</h3>
+    <p>In pairs, using the demo space:</p>
+    <ul>
+        <li>Duplicate one of the example workflows and tweak the trigger condition (e.g. late fees at <strong>14</strong> days instead of 7).</li>
+        <li>Publish it, make the change, and confirm the run appears in Run history.</li>
+    </ul>
+
+    <h2>Wrap-up</h2>
+    <p>Recap the key takeaways:</p>
+    <ol>
+        <li><strong>Two kinds</strong> — workflows create records, automations just run actions.</li>
+        <li><strong>Triggers, by who starts them</strong> — your team (admin form/chat/URL), customers (public form, completed form, survey), or automatically (checkout abandoned, record change, schedule, CRM stage, webhook, audience).</li>
+        <li><strong>The editor</strong> — trigger → actions → branches → loops → waits, enriched with math, time-difference, and "Ask an agent" for judgement.</li>
+        <li><strong>The AI builder</strong> — describe what you want, review the proposal, apply it; it drafts, you decide.</li>
+        <li><strong>Safe by design</strong> — drafts don't run until published, loop protection is always on, and everything is logged in Run history.</li>
+    </ol>
+    <p>Share the docs links (<a href="https://flow-docs.nexudus.site/workflows/triggers/record-change">flow-docs.nexudus.site/workflows/triggers/record-change</a> and <a href="https://flow-docs.nexudus.site/ai/agents/custom-agents">flow-docs.nexudus.site/ai/agents/custom-agents</a>), point everyone to the Basecamp project for follow-up questions and ideas, and close out.</p>
+
+    <hr class="divider">
+
+    <h2>Facilitator checklist</h2>
+
+    <h3>Before the session</h3>
+    <ul class="checklist">
+        <li>Confirm demo space has the Workflows module enabled</li>
+        <li>Build/publish the three example workflows (customer→document, late fees, checkout abandoned)</li>
+        <li>Prepare a customer record, an invoice that can be made 7 days overdue, and an abandonable checkout</li>
+        <li>Decide whether to cover marketing steps (check <code>Workflows.MarketingSteps.Enabled</code>)</li>
+        <li>If covering "Ask an agent": create at least one custom agent under Your agents</li>
+        <li>Prepare backup screenshots of the editor and Start panel</li>
+        <li>Test screen sharing and demo account access</li>
+        <li>Smoke-test the AI builder in the demo space (describe → proposal → apply)</li>
+        <li>Create the Basecamp project for questions/ideas and add all attendees</li>
+    </ul>
+
+    <h3>During the session</h3>
+    <ul class="checklist">
+        <li>Keep an eye on timing — signal section transitions clearly</li>
+        <li>Give a 5-minute warning before the hands-on activity ends</li>
+        <li>Capture questions and friction points for follow-up</li>
+    </ul>
+
+    <h3>After the session</h3>
+    <ul class="checklist">
+        <li>Share the session recording and docs links</li>
+        <li>Document any product insights or training gaps</li>
+    </ul>
+
+</div>
+</body>
+</html>

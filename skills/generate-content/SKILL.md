@@ -22,6 +22,11 @@ Generate training and product content for Nexudus features. Supports six output 
 
 The Academy Lesson produces two files: the human-readable HTML (source for the manually-maintained Rise course) and a machine-readable `course-spec.json` (blueprint for the AI-maintained SCORM course). See "Academy Lesson — generation" and "Build course mode".
 
+> **Companion output:** a **Training Script** always comes with a **Session Visual Aid** — a tabbed,
+> click-through HTML companion that runs on screen behind the trainer. It is not a separately
+> selectable type; it is generated automatically whenever a Training Script is. See
+> `reference/session-visual-aid-template.md`.
+
 ## Trigger phrases
 
 - "generate content", "generate outputs", "create content for [feature]"
@@ -522,6 +527,7 @@ That's about it for this Nexudus Unlocked! As always, if you have any questions,
 **Load before generating:**
 - `reference/docx-generation.md` — `python-docx` boilerplate and helpers (always)
 - `reference/training-script-template.md` — structure, timing guide, Kahoot guidelines
+- `reference/session-visual-aid-template.md` — the companion Session Visual Aid design (always)
 - One example from `examples/training-scripts/` — pick the closest match
 
 **Document structure:**
@@ -574,6 +580,24 @@ Section 3: Apply ([X] minutes)
 Use real resource and member names from CLI data in all demo steps and activity scenarios.
 
 **File naming:** `[Feature Name] - Training Script.html`
+
+### Companion: Session Visual Aid (always generated with a Training Script)
+
+After the Training Script, generate its **Session Visual Aid** — a single self-contained tabbed
+HTML page that runs on screen behind the trainer. Follow `reference/session-visual-aid-template.md`
+for the full design system, component library and verbatim page shell + script.
+
+- **One panel per script section**, numbered tabs in session order (8 is the sweet spot).
+- **Visual essence only** — headings, the key figure, the screenshot, the one watch-out. The full
+  explanation stays in the Training Script; do not duplicate paragraphs.
+- Reuse the script's organising principle to group the main content panel(s).
+- Reference only screenshots that exist on disk; otherwise leave a `[SCREENSHOT — description]`
+  placeholder and flag it in the summary.
+- Verify tab count = panel count, every `data-panel` matches a `panel-[id]`, and no broken images.
+
+**File naming:** `[Feature Name] - Session Visual Aid.html` — save next to the Training Script.
+
+Report both files (script + visual aid) in the Step 5 summary.
 
 ---
 

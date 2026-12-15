@@ -113,6 +113,7 @@ nexudus-content-generator/
 │           ├── webinar-brief-template.md    # Webinar brief structure
 │           ├── video-script-template.md     # Video script structure
 │           ├── training-script-template.md  # Training script structure
+│           ├── session-visual-aid-template.md # Companion tabbed visual aid (auto-generated with a Training Script)
 │           ├── academy-lesson-template.md   # Academy lesson structure
 │           ├── nexudus-product-context.md   # Product terminology and nav paths
 │           ├── real-examples-summary.md     # Patterns extracted from real product updates
